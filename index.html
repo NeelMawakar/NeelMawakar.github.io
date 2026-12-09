@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neel Mawalkar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE   confident, friendly, tidy: a studio illustration, not a toy box
+   IDEA    an unpowered dev board; one USB cable from above boots it, and the portfolio comes online around it
+   PICTURE isometric board on a coral floor; five objects rise, and each opens its own little world
+   COLOUR  coral ground, teal board, navy / blue / violet / pink / yellow objects, cream paper
+   TYPE    Fredoka display, Nunito text, JetBrains Mono for code, Caveat for handwriting
+   LAYOUT  one full-screen scene; sections open as full-screen portals that grow from the object */
+:root{color-scheme:light;--bg:#ff7a66;--ink:#262a63;--navy:#2c3187;--cream:#fff8f1;--soft:#6b6f9e;--line:#eedccd;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- home ---------- */
+.top{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px max(3.5vw,16px);z-index:30;pointer-events:none}
+.top>*{pointer-events:auto}
+.me h1{color:#fff;font-size:clamp(24px,2.8vw,34px);font-weight:700}
+.me p{margin:6px 0 0;color:#fff;font-weight:700;max-width:46ch;opacity:0;transform:translateY(-6px);transition:.6s .9s}
+.live .me p{opacity:.92;transform:none}
+.acts{display:flex;gap:8px}
+.btn{border:0;border-radius:999px;min-height:44px;padding:10px 18px;font-weight:800;font-size:15px;cursor:pointer;background:#fff;color:var(--navy);box-shadow:0 4px 0 rgb(0 0 0/.14);transition:transform .15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgb(0 0 0/.14)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff8}
+.foot{position:fixed;inset:auto 0 0;display:flex;justify-content:center;padding:18px 16px 24px;z-index:30;pointer-events:none;transition:opacity .5s}
+.foot>*{pointer-events:auto}
+.hint{display:flex;align-items:center;gap:12px;color:#fff;font-weight:800;flex-wrap:wrap;justify-content:center;text-align:center}
+.hint .btn{min-height:38px;padding:6px 14px;font-size:14px}
+.tip2{color:#fff;font-weight:800;opacity:0;transition:opacity .6s 2.2s}
+.live .hint{display:none}.live .tip2{opacity:.85}
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+#scene{width:min(100vw,calc((100dvh - 30px)*1.37));height:auto;overflow:visible;user-select:none}
+#scene text{font-family:Fredoka,sans-serif}
+.trace{fill:none;stroke:#5fcabf;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .6s}
+.live .trace{stroke:#c3fff6;stroke-dasharray:6 9;animation:flow 1.1s linear infinite}
+.trace.bus{stroke-width:1.6}
+@keyframes flow{to{stroke-dashoffset:-30}}
+.lit{opacity:0;transition:opacity .5s .3s}.live .lit{opacity:1}
+.blink{animation:blink 1.4s steps(1) infinite}@keyframes blink{50%{opacity:.2}}
+.ring{fill:none;stroke:#fff;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:ring 1.8s ease-out infinite}
+@keyframes ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.7)}}
+.live .ring{display:none}
+.spark{fill:#fff;opacity:.0;animation:tw 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{50%{opacity:.75;transform:scale(1)}0%,100%{opacity:0;transform:scale(.4)}}
+.obj{cursor:pointer;pointer-events:none;outline:none}.live .obj{pointer-events:auto}
+.obj .rise{transform-box:fill-box;transform-origin:50% 100%;transform:translateY(50px) scale(.15);opacity:0;transition:transform .45s ease-in,opacity .25s}
+.live .obj .rise{transform:none;opacity:1;transition:transform .85s cubic-bezier(.3,1.5,.5,1) calc(var(--d)*.16s + .7s),opacity .25s calc(var(--d)*.16s + .7s)}
+.obj .shd{opacity:0;transition:opacity .4s}.live .obj .shd{opacity:1;transition:opacity .6s calc(var(--d)*.16s + .7s)}
+.lift{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.obj:hover .lift,.obj:focus-visible .lift{transform:translateY(-12px)}
+.bob{animation:bob 4.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+.tag rect{fill:#fff;transition:fill .2s}.tag text{fill:var(--navy);font-weight:600;font-size:17px;transition:fill .2s}
+.obj:hover .tag rect,.obj:focus-visible .tag rect{fill:var(--navy)}.obj:hover .tag text,.obj:focus-visible .tag text{fill:#fff}
+.live .win{animation:win 7s steps(1) infinite}@keyframes win{0%,60%{fill:#86c9ff}61%,100%{fill:#ffe680}}
+.live .win2{animation:win2 7s steps(1) infinite}@keyframes win2{0%,60%{fill:#4e9cf0}61%,100%{fill:#f0c34a}}
+.steam{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:0}
+.live .steam{animation:steam 3s ease-in-out infinite}@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-14px)}}
+.live .flag{animation:flag 3s ease-in-out infinite;transform-box:fill-box;transform-origin:0 100%}@keyframes flag{50%{transform:rotate(-8deg)}}
+.party .lift{animation:hop .5s cubic-bezier(.3,1.6,.5,1) 3}@keyframes hop{50%{transform:translateY(-34px)}}
+#splug{display:none;cursor:grab}.plugged #splug{display:inline}
+.wires{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none;overflow:visible}
+.wires path{fill:none;stroke-linecap:round}
+#hang{pointer-events:all;cursor:grab;touch-action:none}.plugged #hang{display:none}
+.toast{position:fixed;top:90px;left:50%;translate:-50% -16px;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;font-size:15px;z-index:90;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;translate:-50% 0}
+
+/* ---------- portal (grows out of the clicked object) ---------- */
+.portal{position:fixed;inset:0;z-index:60;overflow:auto;overscroll-behavior:contain;background:var(--pbg);color:var(--pfg,#fff);clip-path:circle(0px at var(--ox,50%) var(--oy,50%));visibility:hidden;transition:clip-path .55s cubic-bezier(.7,0,.3,1),visibility 0s .55s}
+.portal.open{clip-path:circle(150vmax at var(--ox,50%) var(--oy,50%));visibility:visible;transition:clip-path .75s cubic-bezier(.7,0,.2,1),visibility 0s}
+.pbar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:18px max(3.5vw,16px);z-index:5;pointer-events:none}
+.pbar>*{pointer-events:auto}
+.back{border:0;background:rgb(255 255 255/.16);color:inherit;border-radius:999px;min-height:44px;padding:8px 18px 8px 14px;font-weight:800;cursor:pointer}
+.back:hover{background:rgb(255 255 255/.28)}
+.pin{min-height:calc(100% - 80px);display:grid;place-items:center;padding:8px max(3.5vw,16px) 48px}
+.ptitle{font-size:clamp(34px,5vw,56px);font-weight:700;margin-bottom:6px}
+.psub{margin:0 0 26px;font-weight:700;opacity:.85;max-width:52ch}
+.pwrap{width:min(1040px,100%);opacity:0;transform:translateY(24px) scale(.98);transition:.6s .25s cubic-bezier(.3,1.3,.5,1)}
+.portal.open .pwrap{opacity:1;transform:none}
+
+/* experience: elevator */
+.elev{display:grid;grid-template-columns:240px minmax(0,1fr);gap:34px;align-items:stretch}
+.panel{background:linear-gradient(140deg,#f2f0f7,#bdb7cf);border-radius:26px;padding:20px;box-shadow:inset 0 2px 0 #fff,0 24px 40px -22px rgb(0 0 0/.6);display:flex;flex-direction:column;gap:14px;color:#2d2547}
+.disp{background:#16133a;border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font:700 46px/1 Fredoka,sans-serif;color:#ffb648;text-shadow:0 0 14px rgb(255 182 72/.6)}
+.disp small{font:700 12px Nunito,sans-serif;color:#8d86b8;text-shadow:none;letter-spacing:.02em}
+.arw{width:0;height:0;border:10px solid transparent;border-bottom:14px solid #ffb648;margin-top:-12px;opacity:0;transition:opacity .2s}
+.arw.up{opacity:1}.arw.down{opacity:1;transform:rotate(180deg);margin-top:12px}
+.fb{display:flex;align-items:center;gap:14px;border:0;background:transparent;cursor:pointer;padding:6px;border-radius:18px;text-align:left;min-height:64px}
+.fb:hover{background:rgb(255 255 255/.4)}
+.num{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d4cfe0);box-shadow:0 4px 0 #8f88a8,inset 0 0 0 3px #aaa4be;display:grid;place-items:center;font:700 21px Fredoka,sans-serif;flex:none;transition:.2s}
+.fb.on .num{box-shadow:0 1px 0 #8f88a8,inset 0 0 0 3px #ffb648,0 0 18px rgb(255 182 72/.8);color:#c47600;transform:translateY(3px)}
+.fb b{display:block;font-weight:800}.fb span.r{font-size:13px;color:#5d567e}
+.plate{margin:auto 0 0;font-size:12px;font-weight:800;text-align:center;color:#6d6690;border-top:2px dashed #a9a3bd;padding-top:12px}
+.shaft{position:relative;border-radius:22px;overflow:hidden;background:var(--cream);color:var(--ink);min-height:440px;border:14px solid #c9c3d9;box-shadow:0 0 0 3px #8f88a8,0 30px 50px -25px rgb(0 0 0/.6)}
+.door{position:absolute;top:0;bottom:0;width:50%;z-index:3;background:repeating-linear-gradient(90deg,#d8d4e3 0 3px,#e8e5ef 3px 9px);transition:transform .5s cubic-bezier(.6,0,.3,1)}
+.door.l{left:0;transform:translateX(-101%);box-shadow:inset -3px 0 0 #9c95b3}.door.r{right:0;transform:translateX(101%);box-shadow:inset 3px 0 0 #9c95b3}
+.shaft.closed .door{transform:none}
+.room{padding:clamp(22px,3.5vw,40px)}
+.floorline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;color:var(--soft);font-size:14px;margin-bottom:10px}
+.room h3{font-size:clamp(28px,3.4vw,40px);font-weight:700}
+.room .role{margin:4px 0 12px;font-weight:800;color:#3b82dd;font-size:18px}
+.room ul{padding-left:1.1em;margin:0}.room li{margin:9px 0}
+.room .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.room .tags span{background:#eef0ff;color:var(--navy);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px}
+
+/* projects: editor */
+.ed{height:min(600px,calc(100dvh - 270px));min-height:420px;background:#1b1d4a;border-radius:20px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;box-shadow:0 30px 60px -22px rgb(0 0 0/.7);color:#e6e7ff;font:14px/1.75 var(--mono)}
+.tbar{display:flex;align-items:center;gap:14px;padding:10px 14px;background:#14163a;font-size:13px;color:#9a9cd0}
+.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;background:#ff7d9c}.dots i:nth-child(2){background:#ffd23f}.dots i:nth-child(3){background:#9ff0c9}
+.edm{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:0}
+.ex{background:#16183d;padding:12px 8px;overflow:auto;font-size:13px}
+.ex p{margin:2px 8px 8px;color:#7d80bd;font-weight:600}
+.fi{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:#c9cbf5;padding:6px 10px;border-radius:8px;cursor:pointer;font:inherit;text-align:left}
+.fi:hover{background:#22255a}.fi.on{background:#2a2e6e;color:#fff}
+.fi i{width:9px;height:9px;border-radius:3px;flex:none}
+.pane{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
+.tabs{display:flex;background:#16183d;overflow-x:auto;scrollbar-width:none}
+.tab{padding:9px 16px;border:0;background:transparent;color:#8d90c7;cursor:pointer;font:inherit;font-size:13px;white-space:nowrap}
+.tab.on{background:#1b1d4a;color:#fff;box-shadow:inset 0 2px 0 #9ff0c9}
+.code{overflow:auto;padding:14px 0 30px}
+.ln{display:grid;grid-template-columns:52px minmax(0,1fr);white-space:pre-wrap;animation:lnin .25s both}
+@keyframes lnin{from{opacity:0;transform:translateX(-6px)}}
+.ln>span:first-child{color:#4f538f;text-align:right;padding-right:18px;user-select:none}
+.code b{font-weight:400}.kw{color:#ff8fb1}.st{color:#9ff0c9}.nu{color:#ffc86b}.cm{color:#7f84c4;font-style:italic}.hd{color:#ffd23f;font-weight:600!important}
+.caret{display:inline-block;width:8px;height:1.1em;background:#9ff0c9;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+.sbar{display:flex;justify-content:space-between;gap:10px;padding:5px 14px;background:#9ff0c9;color:#1b1d4a;font-size:12px;font-weight:600}
+
+/* skills: query console */
+.db{background:var(--cream);color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -25px rgb(0 0 0/.55)}
+.dbh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 20px;background:#1b1d4a;color:#c9cbf5;font:13px var(--mono)}
+.dbh b{color:#9ff0c9;font-weight:600}
+.qwrap{padding:18px 20px 6px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.cat{border:0;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:800;background:#fff;box-shadow:inset 0 0 0 2px var(--line);cursor:pointer;color:var(--ink)}
+.cat.on{background:#3b82dd;color:#fff;box-shadow:none}
+.q{background:#1b1d4a;color:#e6e7ff;border-radius:14px;padding:14px 16px;font:14px/1.6 var(--mono);min-height:52px;overflow-x:auto;white-space:pre-wrap}
+.q .kw{color:#ff8fb1}.q .st{color:#9ff0c9}
+.filter{margin-top:10px;width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font:16px var(--mono);background:#fff;color:var(--ink)}
+.tbl{padding:8px 20px 4px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font:600 12px var(--mono);color:var(--soft);padding:10px 8px;border-bottom:2px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line)}
+tbody tr{animation:rowin .35s both}@keyframes rowin{from{opacity:0;transform:translateY(8px)}}
+td:first-child{font-weight:800}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.meta{padding:10px 20px 18px;font:13px var(--mono);color:var(--soft)}
+
+/* about: book */
+.book{position:relative;width:min(100%,calc((100dvh - 330px)*1.75),980px);margin:10px auto 0;aspect-ratio:1.75;perspective:2600px}
+.book::before{content:'';position:absolute;inset:-14px;background:#2c3187;border-radius:26px;box-shadow:0 34px 60px -24px rgb(0 0 0/.6)}
+.book::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:2px;background:rgb(0 0 0/.08);z-index:40;pointer-events:none}
+.pg,.leaf .f,.leaf .b{background:var(--cream);color:var(--ink);padding:clamp(18px,3.4vw,46px);overflow:hidden}
+.pg{position:absolute;top:0;width:50%;height:100%}
+.pg.l,.leaf .b{border-radius:16px 0 0 16px;box-shadow:inset -40px 0 50px -40px rgb(0 0 0/.25)}
+.pg.r,.leaf .f{border-radius:0 16px 16px 0;box-shadow:inset 40px 0 50px -40px rgb(0 0 0/.22)}
+.pg.l{left:0}.pg.r{right:0}
+.leaf{position:absolute;top:0;right:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.6,0,.3,1);cursor:pointer}
+.leaf .f,.leaf .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf .b{transform:rotateY(180deg)}
+.leaf.flipped{transform:rotateY(-180deg)}
+.pgnum{position:absolute;bottom:16px;font:700 13px Fredoka,sans-serif;color:var(--soft)}.l .pgnum,.b .pgnum{left:24px}.r .pgnum,.f .pgnum{right:24px}
+.bk h3{font-size:clamp(24px,2.8vw,36px);font-weight:700;margin-bottom:12px}
+.bk p{margin:0 0 12px;font-size:clamp(14px,1.35vw,17px)}
+.bk .big{font:600 clamp(22px,2.6vw,34px)/1.2 Fredoka,sans-serif;color:var(--navy)}
+.bk .hand{font:700 clamp(22px,2.4vw,30px) Caveat,cursive;color:#d2406a}
+.bk .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+.bk .fact{background:#fff;border-radius:14px;padding:10px;box-shadow:inset 0 0 0 2px var(--line)}.bk .fact b{display:block;font:700 clamp(20px,2.2vw,28px)/1 Fredoka,sans-serif;color:#d2406a}.bk .fact span{font-size:12px;color:var(--soft)}
+.bk ul{margin:0;padding-left:1.1em}.bk li{margin:6px 0;font-size:clamp(14px,1.35vw,17px)}
+.turn{position:absolute;bottom:14px;left:50%;translate:-50% 0;display:flex;gap:8px;z-index:41}
+.turn button{border:0;background:#2c3187;color:#fff;border-radius:999px;min-height:40px;padding:6px 16px;font-weight:800;cursor:pointer}
+.turn button:disabled{opacity:.35;cursor:default}
+.bnav{display:flex;justify-content:center;gap:10px;margin-top:30px}
+
+/* contact: postcard */
+.pcw{display:grid;justify-items:center;gap:26px}
+.pc{position:relative;width:min(900px,100%,calc((100dvh - 320px)*1.58));aspect-ratio:1.58;background:var(--cream);color:var(--ink);border-radius:14px;transform:rotate(-1.5deg);box-shadow:0 30px 50px -22px rgb(110 80 0/.6);display:grid;grid-template-columns:1.15fr 1fr;padding:clamp(18px,3vw,38px);gap:clamp(16px,3vw,34px);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.pc:hover{transform:rotate(-.5deg)}
+.pc .l{display:flex;flex-direction:column;gap:8px}
+.pc .hand,.pc textarea,.pc input{font:600 clamp(22px,2.4vw,30px)/1.3 Caveat,cursive;color:var(--navy)}
+.pc textarea{flex:1;border:0;resize:none;background:repeating-linear-gradient(transparent 0 37px,#e6d4c2 37px 39px);line-height:39px;padding:0;outline:none;min-height:150px}
+.pc input{border:0;border-bottom:2px solid #e6d4c2;background:transparent;padding:2px 0;outline:none;width:100%}
+.pc textarea:focus,.pc input:focus{background-color:rgb(255 210 63/.08)}
+.pc .r{border-left:2px solid #e6d4c2;padding-left:clamp(16px,3vw,34px);display:flex;flex-direction:column;position:relative}
+.rtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pcl{margin:0;font:700 13px Fredoka,sans-serif;color:#b09a86;letter-spacing:.04em;line-height:1.5}.pcl b{display:block;font-size:22px;color:#c9b39e}
+.stamp{flex:none;width:clamp(80px,10vw,112px);aspect-ratio:.85;background:#fff;padding:5px;border:4px dotted var(--cream);box-shadow:0 0 0 1px #e6d4c2,0 4px 10px -4px rgb(0 0 0/.2);transform:rotate(3deg)}
+.stamp svg{display:block;width:100%;height:100%}
+.pm{position:absolute;top:clamp(70px,9vw,100px);right:clamp(60px,9vw,110px);width:clamp(110px,14vw,150px);opacity:0;transform:scale(1.6) rotate(-20deg);transition:.25s cubic-bezier(.3,1.6,.5,1)}
+.pm.on{opacity:.75;transform:scale(1) rotate(-14deg)}
+.addr{margin-top:auto;display:grid;gap:6px}
+.addr div{border-bottom:2px solid #e6d4c2;padding-bottom:2px}
+.pcact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pcact .btn{background:var(--navy);color:#fff}.pcact .btn.alt{background:#fff;color:var(--navy)}
+.status{min-height:24px;font-weight:800;text-align:center;max-width:60ch}
+
+@media(max-width:760px){
+  .me p{max-width:24ch;font-size:14px}
+  .elev{grid-template-columns:1fr;gap:20px}.panel .fbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.fb{flex-direction:column;text-align:center;gap:6px}.fb span.r{display:none}.plate{display:none}
+  .edm{grid-template-columns:1fr}.ex{display:none}.ed{font-size:12.5px}
+  .book{aspect-ratio:auto;perspective:none}.book::before,.book::after,.turn{display:none}
+  .pg,.leaf,.leaf .f,.leaf .b{position:relative!important;width:auto;height:auto;transform:none!important;border-radius:16px!important;margin-bottom:12px;inset:auto;backface-visibility:visible}
+  .leaf{cursor:default}.bnav{display:none}
+  .pc{aspect-ratio:auto;grid-template-columns:1fr}.pc .r{border-left:0;border-top:2px solid #e6d4c2;padding:16px 0 0}.pm{top:20px;right:120px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="me"><h1>Neel Mawalkar</h1><p>Software engineer building AI tools that help investigators and analysts move faster.</p></div>
+  <div class="acts"><button class="btn ghost" id="snd" aria-pressed="true">Sound on</button><button class="btn" id="resume">Resume ↓</button></div>
+</header>
+<main class="stage"><svg id="scene" viewBox="-520 -410 1040 760" role="img" aria-label="An isometric microcontroller board. Plug in the cable to bring the site online."></svg></main>
+<nav class="sr" aria-label="Sections"><button data-open="experience">Experience</button><button data-open="projects">Projects</button><button data-open="skills">Skills</button><button data-open="about">About</button><button data-open="contact">Contact</button></nav>
+<svg class="wires" id="wires" aria-hidden="true">
+  <path id="wSh" stroke="#c8473a" stroke-opacity=".5"/><path id="wMain" stroke="#2c3187"/><path id="wHi" stroke="#6f76d8"/><path id="wPulse" stroke="#9ff0c9" stroke-dasharray="10 46" opacity="0"/>
+  <g id="hang"><rect x="-26" y="-60" width="70" height="80" fill="transparent"/>
+    <rect x="-7" y="-92" width="14" height="14" rx="4" fill="#232770"/><rect x="-15" y="-80" width="30" height="52" rx="8" fill="#2c3187"/><rect x="-10" y="-74" width="5" height="38" rx="2.5" fill="#6f76d8"/>
+    <rect x="-11" y="-29" width="22" height="22" rx="3" fill="#e9e6f2"/><rect x="-11" y="-29" width="7" height="22" rx="3" fill="#fff"/><rect x="-6" y="-21" width="12" height="4" rx="1" fill="#b3adc6"/></g>
+</svg>
+<footer class="foot">
+  <div class="hint">Pull the cable down and plug it into the board <button class="btn" id="skip">Plug it in for me</button></div>
+  <div class="tip2" aria-hidden="true">Click anything that popped up</div>
+</footer>
+<section class="portal" id="portal" aria-hidden="true" aria-modal="true" role="dialog">
+  <div class="pbar"><button class="back" id="back">← Back to the board</button></div>
+  <div class="pin"><div class="pwrap" id="pwrap"></div></div>
+</section>
+<div class="toast" role="status"></div>
+<script>
+{
+/* ================= isometric helpers ================= */
+const S = 40, K = .866, Z = .8;
+const P = (x, y, z = 0) => [(x - y) * K * S, (x + y) * .5 * S - z * S];
+const pts = a => a.map(p => P(...p).map(n => +n.toFixed(1)).join(',')).join(' ');
+const pg = (a, f, ex = '') => `<polygon points="${pts(a)}" fill="${f}" ${ex}/>`;
+const box = (x, y, z, w, d, h, c) => pg([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], c[1]) + pg([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], c[2]) + pg([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], c[0]);
+const Lf = (x, z, w, h, Y, f, ex) => pg([[x, Y, z], [x + w, Y, z], [x + w, Y, z + h], [x, Y, z + h]], f, ex);
+const Rf = (y, z, d, h, X, f, ex) => pg([[X, y, z], [X, y + d, z], [X, y + d, z + h], [X, y, z + h]], f, ex);
+const Tf = (x, y, w, d, z, f, ex) => pg([[x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z]], f, ex);
+const ell = (x, y, z, r, f, ex = '') => { const [cx, cy] = P(x, y, z); return `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(r * S * 1.2247).toFixed(1)}" ry="${(r * S * .7071).toFixed(1)}" fill="${f}" ${ex}/>`; };
+function cyl(cx, cy, z, r, h, c) {
+  const [tx, ty] = P(cx, cy, z + h), [bx, by] = P(cx, cy, z), rx = r * S * 1.2247, ry = r * S * .7071;
+  return `<path d="M${bx - rx} ${by}A${rx} ${ry} 0 0 0 ${bx + rx} ${by}V${ty}H${tx - rx}Z" fill="${c[1]}"/><path d="M${bx} ${by + ry}A${rx} ${ry} 0 0 0 ${bx + rx} ${by}V${ty}H${bx}Z" fill="${c[2]}"/><ellipse cx="${tx}" cy="${ty}" rx="${rx}" ry="${ry}" fill="${c[0]}"/>`;
+}
+const shadow = (cx, cy, r) => { const [x, y] = P(cx, cy, 0); return `<ellipse class="shd" cx="${x}" cy="${y + 4}" rx="${r * S * 1.1}" ry="${r * S * .64}" fill="#f26f5c" opacity=".7"/>`; };
+const isoT = (x, y, z, t, size, fill, w = 700, ex = '') => { const [ox, oy] = P(x, y, z); return `<text transform="matrix(${K} .5 ${-K} .5 ${ox.toFixed(1)} ${oy.toFixed(1)})" font-size="${(size * S).toFixed(1)}" font-weight="${w}" fill="${fill}" ${ex}>${t}</text>`; };
+const tr = (a, cls = '') => `<polyline class="trace ${cls}" points="${pts(a.map(([x, y]) => [x, y, Z]))}"/>`;
+
+const TEAL = ['#47beb3', '#2f9b91', '#237d75'], DARK = ['#4a426c', '#2d2547', '#231d3a'], METAL = ['#f4f2f8', '#d3cee0', '#b5afc8'];
+const NAVY = ['#3d43a8', '#2c3187', '#22266e'], BLUE = ['#86c9ff', '#4e9cf0', '#3b82dd'], VIO = ['#958ff4', '#736ce0', '#5c55c6'];
+const CREAM = ['#fff5ec', '#fde3d6', '#f2cbbb'], PINK = ['#ff7d9c', '#ec5680', '#d2406a'], YEL = ['#ffe680', '#ffd23f', '#eeb726'];
+const GOLD = ['#ffe39a', '#e8b94c', '#cc9b31'], SMD = ['#3a3355', '#2d2547', '#221c38'], BEIGE = ['#efd2a6', '#d7b585', '#bf9c6c'];
+
+/* ================= the board ================= */
+let b = '';
+[[-3.6, -2.35], [3.6, -2.35], [-3.6, 2.35], [3.6, 2.35]].forEach(([x, y]) => b += cyl(x, y, 0, .2, .3, METAL));
+b += box(-4, -2.75, .3, 8, 5.5, .5, TEAL);
+/* layered edge: copper line + fibreglass core, like a real PCB */
+b += Lf(-4, .72, 8, .05, 2.751, '#86e3d9') + Rf(-2.75, .72, 5.5, .05, 4.001, '#62cdc1') + Lf(-4, .43, 8, .06, 2.751, '#268a81') + Rf(-2.75, .43, 5.5, .06, 4.001, '#1f7169');
+for (let i = 0; i < 9; i++) b += Lf(-3.6 + i * .9, .35, .3, .1, 2.752, '#e8b94c', 'opacity=".85"');
+b += pg([[-4, 2.75, Z], [4, 2.75, Z], [4, -2.75, Z]], 'none', 'stroke="#8ae6dc" stroke-width="2" stroke-linejoin="round"');
+b += Tf(-3.72, -2.47, 7.44, 4.94, Z, 'none', 'stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round"');
+[[-3.6, -2.35], [3.6, -2.35], [-3.6, 2.35], [3.6, 2.35]].forEach(([x, y]) => b += ell(x, y, Z, .3, GOLD[1]) + ell(x, y, Z, .17, '#1d6a63'));
+/* traces */
+[-1.15, -.75, -.35, .05, .45, .85, 1.25].forEach((x, i) => b += tr([[-3.0 + i * .4, -2.1], [-3.0 + i * .4, -1.75 + i * .04], [x, -1.45], [x, -1.15]], 'bus'));
+[[[1.6, -.35], [2.9, -.35], [3.3, -.75]], [[1.6, -.75], [1.85, -.75], [1.85, -1.3], [3.3, -1.3]], [[-1.4, -.5], [-2.7, -.5], [-2.7, .1]], [[.6, .1], [.6, .62], [2.45, .62]],
+ [[1.1, .1], [1.1, .3], [2.0, .3], [2.0, 1.12], [2.45, 1.12]], [[-.5, .1], [-.5, .7], [-.8, .7]], [[3.4, 1.6], [3.1, 1.6], [3.1, 2.05], [.3, 2.05]], [[-1.0, .1], [-1.0, 1.0], [-1.6, 1.0], [-1.6, 1.5]],
+ [[2.4, -1.75], [2.4, -1.55], [3.3, -1.55]], [[-3.7, -1.9], [-3.3, -1.9], [-3.3, -.6], [-2.7, -.6]], [[1.6, -.1], [2.6, -.1], [2.6, .2], [3.3, .2], [3.3, 1.1]]].forEach(a => b += tr(a));
+/* vias */
+[[-3.0, -1.75], [-2.6, -1.71], [-2.2, -1.67], [-2.7, .1], [2.45, .62], [2.45, 1.12], [-1.6, 1.5], [3.3, -1.3], [.3, 2.05], [-3.7, -1.9], [3.3, 1.1], [1.85, -1.3], [-.8, .7], [-3.2, 1.7], [3.7, -.1], [-2.0, -.5], [.9, 1.6], [3.7, .7]]
+  .forEach(([x, y]) => b += ell(x, y, Z, .07, '#8ae6dc') + ell(x, y, Z, .035, '#1d6a63'));
+/* digital header (back edge) with gold pins + labels */
+b += box(-3.2, -2.58, Z, 5.6, .42, .32, DARK);
+for (let i = 0; i < 14; i++) { const x = -3.06 + i * .4; b += Tf(x, -2.44, .14, .14, Z + .32, '#120f22') + box(x + .035, -2.405, Z + .32, .07, .07, .22, GOLD); }
+['13', '12', '11', '10', '9', '8', '7', '6', '5', '4', '3', '2', '1', '0'].forEach((t, i) => b += isoT(-3.08 + i * .4, -1.98, Z, t, .12, '#e9faf7', 600, 'opacity=".75"'));
+/* power + analog header (front edge) */
+b += box(.25, 2.2, Z, 3.0, .38, .32, DARK);
+for (let i = 0; i < 7; i++) { const x = .38 + i * .4; b += Tf(x, 2.32, .14, .14, Z + .32, '#120f22') + box(x + .035, 2.355, Z + .32, .07, .07, .22, GOLD); }
+['3V3', '5V', 'GND', 'VIN', 'A0', 'A1', 'A2'].forEach((t, i) => b += isoT(.33 + i * .4, 2.12, Z, t, .1, '#e9faf7', 600, 'opacity=".75"'));
+/* microcontroller */
+for (let k = 0; k < 8; k++) { b += box(-1.2 + k * .38, -1.27, Z, .12, .19, .08, METAL); b += box(-1.2 + k * .38, .08, Z, .12, .19, .08, METAL); }
+b += box(-1.4, -1.1, Z, 3, 1.2, .24, DARK) + ell(-1.22, -.5, Z + .241, .1, '#231d3a') + isoT(-.85, -.35, Z + .241, 'NM-328P', .28, '#a39bc6', 600) + isoT(-.6, -.05, Z + .241, 'AI · 16MHz', .13, '#7d76a3', 600);
+/* ICSP 2x3 */
+b += box(1.85, -.95, Z, .45, .65, .2, DARK);
+for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) b += box(1.93 + c * .2, -.88 + r * .2, Z + .2, .06, .06, .18, GOLD);
+b += isoT(1.82, -1.05, Z, 'ICSP', .1, '#e9faf7', 600, 'opacity=".75"');
+/* OLED module with pins */
+b += box(-3.55, .05, Z, 1.65, 1.45, .1, NAVY);
+for (let i = 0; i < 4; i++) b += box(-3.35 + i * .3, .1, Z + .1, .07, .07, .16, GOLD);
+b += box(-3.4, .3, Z + .1, 1.35, 1.05, .05, ['#151126', '#0e0b1c', '#0a0816']);
+b += `<g class="lit">${Tf(-3.4, .3, 1.35, 1.05, Z + .151, '#1a3a4a', 'opacity=".5"')}${isoT(-3.28, .72, Z + .152, '', .19, '#9ff0c9', 700, 'id="o1"')}${isoT(-3.28, 1.05, Z + .152, '', .19, '#ffd77f', 700, 'id="o2"')}</g>`;
+/* crystal + load caps, SMD parts */
+b += box(-.85, .5, Z, .65, .3, .2, METAL) + Tf(-.8, .53, .55, .06, Z + .201, '#fff', 'opacity=".7"');
+[[-1.9, -.95, SMD], [-1.9, -.7, SMD], [-.3, .5, BEIGE], [-.1, .5, BEIGE], [1.7, .25, SMD], [1.7, .5, BEIGE], [-2.4, -1.5, BEIGE], [-2.1, -1.5, SMD], [.4, 1.2, SMD], [2.95, -.75, BEIGE], [-1.5, 1.7, SMD], [-1.2, 1.7, BEIGE]]
+  .forEach(([x, y, c]) => b += box(x, y, Z, .2, .11, .07, c) + box(x, y, Z, .04, .11, .075, METAL) + box(x + .16, y, Z, .04, .11, .075, METAL));
+/* electrolytic caps */
+[[2.85, -2.05], [3.55, -2.05]].forEach(([x, y]) => { b += cyl(x, y, Z, .28, .6, DARK); const [cx, cy] = P(x, y, Z + .6); b += `<ellipse cx="${cx}" cy="${cy}" rx="${.21 * S * 1.22}" ry="${.21 * S * .7}" fill="#6b6390"/><path d="M${cx - 6} ${cy}h12M${cx} ${cy - 4}v8" stroke="#a39bc6" stroke-width="1.6"/>`; b += Lf(x - .1, Z + .05, .07, .5, y + .2, '#b5afc8', 'opacity=".6"'); });
+/* reset button */
+b += box(1.0, .75, Z, .45, .45, .12, METAL) + cyl(1.225, .975, Z + .12, .13, .08, PINK) + isoT(.95, 1.38, Z, 'RESET', .1, '#e9faf7', 600, 'opacity=".8"');
+/* status LEDs */
+const led = (x, y, on, cls) => { const [gx, gy] = P(x + .1, y + .1, Z + .18); return box(x, y, Z, .2, .2, .14, ['#5b8f8a', '#44716d', '#365b58']) + `<g class="lit ${cls}"><circle cx="${gx}" cy="${gy}" r="20" fill="${on}" opacity=".35"/>${box(x, y, Z, .2, .2, .14, [on, on, on])}</g>`; };
+b += led(2.5, .45, '#9ff0c9', '') + led(2.5, .85, '#ffd77f', 'blink') + led(2.5, 1.25, '#ff9db5', 'blink');
+b += isoT(2.82, .63, Z, 'ON', .13, '#e9faf7', 600) + isoT(2.82, 1.03, Z, 'TX', .13, '#e9faf7', 600) + isoT(2.82, 1.43, Z, 'RX', .13, '#e9faf7', 600);
+/* voltage regulator */
+b += box(3.0, 1.45, Z, .32, .4, .26, DARK) + box(2.97, 1.45, Z + .26, .38, .4, .05, METAL);
+/* power jack + USB port */
+b += box(3.4, 1.1, Z, .95, 1.1, .62, DARK) + box(3.4, 1.1, Z + .62, .95, 1.1, .02, ['#463d68', '#463d68', '#463d68']) + Rf(1.4, Z + .15, .5, .32, 4.351, '#120f22');
+b += box(3.3, -1.6, Z, 1.15, 1.2, .6, METAL) + Tf(3.4, -1.5, .95, .1, Z + .601, '#fff', 'opacity=".8"') + Rf(-1.45, Z + .1, .9, .4, 4.451, '#3a3355') + Rf(-1.25, Z + .26, .5, .09, 4.452, '#cfcadd');
+/* silkscreen identity */
+b += ell(.35, 1.25, Z, .3, 'none', 'stroke="#fff" stroke-width="2" opacity=".85"') + isoT(.15, 1.33, Z, 'NM', .2, '#fff', 700, 'opacity=".9"');
+b += isoT(-3.6, 1.98, Z, 'NEEL MAWALKAR', .42, '#ffffff', 700, 'opacity=".95"') + isoT(-3.58, 2.3, Z, 'SOFTWARE · AI · COLUMBUS, OH', .15, '#e9faf7', 600, 'opacity=".8"');
+b += isoT(-3.58, 2.55, Z, 'REV 2 · DESIGNED, NOT JUST ASSEMBLED', .1, '#e9faf7', 600, 'opacity=".55"');
+const [rx0, ry0] = P(4.5, -1.0, Z + .3);
+b += `<ellipse class="ring" cx="${rx0}" cy="${ry0}" rx="26" ry="26"/>`;
+const plugSVG = `<g id="splug">${box(4.45, -1.4, Z + .12, .45, .8, .36, METAL)}${box(4.9, -1.52, Z + .04, 1.1, 1.04, .52, NAVY)}${Lf(5.0, Z + .3, .8, .07, -.479, '#6f76d8')}${box(5.95, -1.2, Z + .14, .35, .4, .32, ['#2c3187', '#22266e', '#1c2060'])}</g>`;
+
+/* ================= section objects ================= */
+function tag(x, y, z, label) { const [tx, ty] = P(x, y, z), w = label.length * 9.5 + 34; return `<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)})"><g class="tag bob" style="animation-delay:${(-Math.random() * 4).toFixed(2)}s"><rect x="${-w / 2}" y="-19" width="${w}" height="38" rx="19"/><text text-anchor="middle" y="6">${label}</text></g></g>`; }
+const objWrap = (id, d, sh, shape, tg) => `<g class="obj" data-page="${id}" tabindex="0" role="button" aria-label="Open ${id}" style="--d:${d}">${sh}<g class="rise"><g class="lift">${shape}</g>${tg}</g></g>`;
+
+let bld = box(-7.7, -1.7, 0, 2.4, 2.4, 2.8, CREAM) + box(-7.85, -1.85, 2.8, 2.7, 2.7, .3, NAVY) + box(-7.2, -1.2, 3.1, .6, .6, .35, METAL) + box(-6.3, -1.0, 3.1, .25, .25, .6, DARK);
+for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+  const d = `style="animation-delay:${-(r * 3 + c) * 1.7 % 7}s"`;
+  bld += Lf(-7.5 + c * .75, 1.0 + r * .6, .5, .4, .701, '#86c9ff', `class="win" ${d}`) + Rf(-1.5 + c * .75, 1.0 + r * .6, .5, .4, -5.299, '#4e9cf0', `class="win2" ${d}`);
+}
+bld += Lf(-6.9, 0, .8, .7, .702, '#2c3187') + Lf(-7.05, .7, 1.1, .1, .703, PINK[1]) + Lf(-7.55, .82, 2.1, .1, .704, PINK[0]);
+const building = objWrap('experience', 0, shadow(-6.5, -.5, 1.7), bld, tag(-6.5, -.5, 4.1, 'Experience'));
+
+let mon = box(-2.35, -8.3, 0, .7, .7, .14, VIO) + box(-2.15, -8.1, .14, .3, .3, 1.0, VIO) + box(-3.7, -8.4, 1.0, 3.4, .45, 2.1, VIO);
+mon += Lf(-3.55, 1.15, 3.1, 1.8, -7.949, '#1d2060');
+[[0, 1.4, '#9ff0c9'], [.3, 1.0, '#ffd77f'], [.3, 1.6, '#86c9ff'], [0, .8, '#ff7d9c'], [.3, 1.3, '#9ff0c9'], [0, .6, '#ffd77f']].forEach(([ind, w, c], i) => mon += Lf(-3.35 + ind, 2.68 - i * .26, w, .1, -7.948, c));
+mon += `<g class="blink">${Lf(-3.35, 1.1 + .02, .14, .14, -7.947, '#fff')}</g>` + box(-.9, -8.3, 0, 1.3, .55, .12, DARK) + Tf(-.8, -8.22, 1.1, .4, .121, '#4a426c');
+const monitor = objWrap('projects', 1, shadow(-1.8, -8.1, 1.7), mon, tag(-2, -8, 3.9, 'Projects'));
+
+let db = ''; for (let k = 0; k < 3; k++) { db += cyl(6, 3.5, k * .82, 1.0, .72, BLUE) + cyl(6, 3.5, k * .82 + .72, 1.0, .1, ['#ffffff', '#eef6ff', '#d7e8ff']); }
+db += ell(6, 3.5, 2.46, .55, '#4e9cf0') + ell(6, 3.5, 2.46, .22, '#ff7d9c');
+for (let k = 0; k < 3; k++) { const [x, y] = P(6.75, 4.35, k * .82 + .36), [x2, y2] = P(6.55, 4.55, k * .82 + .36); db += `<circle cx="${x}" cy="${y}" r="4" fill="#9ff0c9" class="lit blink" style="animation-delay:${k * .4}s"/><rect x="${x2 - 18}" y="${y2 - 2}" width="14" height="4" rx="2" fill="#fff" opacity=".6"/>`; }
+const database = objWrap('skills', 2, shadow(6, 3.5, 1.15), db, tag(6, 3.5, 3.3, 'Skills'));
+
+let bk = box(-4.1, 5.6, 0, 2.2, 1.6, .45, PINK) + Lf(-4.0, .08, 2.0, .29, 7.201, '#fff5ec') + box(-3.95, 5.75, .45, 1.9, 1.4, .4, YEL) + Lf(-3.85, .53, 1.7, .24, 7.151, '#fff5ec') + box(-4.2, 5.5, .85, 2.1, 1.55, .42, NAVY) + Lf(-4.1, .93, 1.9, .26, 7.051, '#fff5ec');
+bk += Rf(5.6, .14, 1.6, .06, -1.899, '#fff', 'opacity=".5"') + Rf(5.5, 1.0, 1.55, .06, -2.099, '#fff', 'opacity=".4"');
+bk += cyl(-3.2, 6.15, 1.27, .32, .5, CREAM) + ell(-3.2, 6.15, 1.77, .24, '#7a4b2a');
+{ const [sx, sy] = P(-3.2, 6.15, 1.95); bk += `<path class="steam" d="M${sx - 5} ${sy}q-6 -8 0 -16t0 -16"/><path class="steam" style="animation-delay:1.4s" d="M${sx + 6} ${sy - 2}q-6 -8 0 -16t0 -16"/>`; }
+const books = objWrap('about', 3, shadow(-3.1, 6.4, 1.4), bk, tag(-3.1, 6.4, 2.9, 'About'));
+
+let mb = box(1.85, 6.85, 0, .3, .3, 1.4, DARK) + box(1.2, 6.4, 1.4, 1.6, 1.2, .9, ['#6c75ee', '#4f58d2', '#3d45b4']) + box(1.15, 6.35, 2.3, 1.7, 1.3, .14, NAVY);
+mb += Lf(1.4, 1.55, 1.2, .6, 7.601, '#3d45b4') + Lf(1.75, 1.95, .5, .08, 7.602, '#22266e') + `<g class="flag">${box(2.8, 6.6, 1.8, .1, .1, .95, PINK)}${box(2.8, 6.6, 2.45, .1, .55, .3, PINK)}</g>`;
+mb += pg([[1.6, 6.8, 2.44], [2.4, 6.8, 2.44], [2.4, 6.8, 2.85], [1.6, 6.8, 2.85]], '#fff') + pg([[1.6, 6.8, 2.85], [2.0, 6.8, 2.62], [2.4, 6.8, 2.85]], 'none', 'stroke="#d3cee0" stroke-width="2"');
+const mailbox = objWrap('contact', 4, shadow(2, 7, 1.1), mb, tag(2, 7, 3.6, 'Contact'));
+
+/* small always-on details */
+const plant = shadow(-8.6, 3.2, .6).replace('class="shd"', '') + cyl(-8.6, 3.2, 0, .42, .55, ['#e98a64', '#d4704c', '#bb5d3c']) + ell(-8.6, 3.2, .55, .34, '#5a3b2a') +
+  (() => { const [x, y] = P(-8.6, 3.2, .55); return `<g fill="#2f9b91"><ellipse cx="${x - 8}" cy="${y - 18}" rx="8" ry="20" transform="rotate(-20 ${x - 8} ${y - 18})"/><ellipse cx="${x + 9}" cy="${y - 16}" rx="7" ry="17" transform="rotate(24 ${x + 9} ${y - 16})" fill="#47beb3"/><ellipse cx="${x}" cy="${y - 26}" rx="7" ry="22"/></g>`; })();
+const sparks = [[-430, -300], [380, -330], [470, -60], [-480, 60], [300, 280], [-300, 300], [120, -370], [-120, 330]]
+  .map(([x, y], i) => `<path class="spark" style="animation-delay:${i * .55}s" d="M${x} ${y - 9}L${x + 2.5} ${y - 2.5}L${x + 9} ${y}L${x + 2.5} ${y + 2.5}L${x} ${y + 9}L${x - 2.5} ${y + 2.5}L${x - 9} ${y}L${x - 2.5} ${y - 2.5}Z"/>`).join('');
+const floorDots = Array.from({ length: 26 }, (_, i) => { const a = i * 2.4, r = 300 + (i % 4) * 50; return `<circle cx="${(Math.cos(a) * r * 1.3).toFixed(0)}" cy="${(18 + Math.sin(a) * r * .55).toFixed(0)}" r="${2 + i % 3}" fill="#fff" opacity=".18"/>`; }).join('');
+
+const scene = document.getElementById('scene');
+scene.innerHTML = `<ellipse cx="0" cy="18" rx="510" ry="300" fill="#ff8c79"/><ellipse cx="0" cy="18" rx="510" ry="300" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/><ellipse cx="0" cy="18" rx="360" ry="210" fill="#ff9785" opacity=".55"/>
+  ${floorDots}${sparks}${monitor}${building}${plant}<g id="board">${b}</g>${books}${plugSVG}${mailbox}${database}`;
+const o1 = document.getElementById('o1'), o2 = document.getElementById('o2'), splug = document.getElementById('splug');
+
+/* ================= sound (synthesized, quiet) ================= */
+let ac, muted = false;
+function tone(f, d = .12, type = 'sine', v = .05, delay = 0, f2) {
+  if (muted) return; try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + .03);
+  } catch (e) {}
+}
+function swoosh(v = .05) { if (muted) return; try { ac = ac || new AudioContext(); const n = ac.sampleRate * .35, buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n); const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = buf; f.type = 'bandpass'; f.frequency.value = 1400; g.gain.value = v; s.connect(f).connect(g).connect(ac.destination); s.start(); } catch (e) {} }
+const sfx = {
+  click: () => { tone(1500, .03, 'square', .02); tone(220, .08, 'sine', .07, .01, 120); },
+  boot: () => [392, 523, 659, 784].forEach((f, i) => tone(f, .22, 'triangle', .045, .25 + i * .1)),
+  pop: d => tone(700, .08, 'sine', .03, d, 1100), out: () => tone(500, .12, 'triangle', .04, 0, 260),
+  ding: () => { tone(1318, .9, 'sine', .05); tone(1046, 1.1, 'sine', .045, .22); }, tick: () => tone(2400, .012, 'square', .008),
+  open: () => { swoosh(.04); tone(440, .25, 'sine', .03, .05, 880); }, thunk: () => { tone(120, .18, 'sine', .12, 0, 60); swoosh(.03); }
+};
+
+/* ================= content (from the resume; no graduation year, no Columbus State) ================= */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const FLOORS = [
+  { n: 3, co: 'Flash AI', role: 'Software Engineer I', when: '2026 – now', tags: ['DynamoDB', 'RAG', 'ML', 'CJIS'], items: [
+    '<b>Flash PD</b>: an ML platform that helps police analyze evidence and patterns. 150+ active users across 20 counties, built on DynamoDB and RAG workflows. Cut caseload time by 50%.',
+    '<b>Flash Chat</b>: a CJIS-compliant AI assistant for cross-document analysis that can browse, document and cite.',
+    '<b>Phone Intelligence</b>: turns 600+ phone extractions into searchable timelines and networks.'] },
+  { n: 2, co: 'AI OWL', role: 'Full Stack Developer Intern', when: '2025 – 2026', tags: ['Python', 'PostgreSQL', 'BigQuery', 'Figma'], items: [
+    'Built data pipelines with Khan Academy, Intel and outside clients, and taught applied AI workflows to 50 internal users. Pipelines handle 300+ Google Analytics records a day.',
+    '<b>Primalytics</b> for the Columbus Zoo: monitors 10 animals. I designed the UI in Figma and made the analysis 5× faster by tuning PostgreSQL queries.',
+    '<b>OwlInfo</b>: a prospect search platform used by 20+ employees.',
+    'Automated FedEx, Amazon and Shopify sales processes for Noxgear and MNM Fasteners, plus a sales-data chatbot on BigQuery.'] },
+  { n: 1, co: 'Arlington Consulting Group', role: 'Summer Analyst', when: 'Summer 2023', tags: ['Research', 'Strategy'], items: [
+    'Built an outreach strategy for 300+ small and medium businesses around Columbus.',
+    'Kept a 500-company prospect list organized for follow-ups.'] }
+];
+const FILES = [
+  { name: 'README.md', lang: 'Markdown', c: '#ffd23f', code: `# projects/
+Things I built outside of work,
+because the problem wouldn't leave me alone.
+
+## How to read this
+Each file is one project, written as a tiny program.
+The comments are the facts. The code is the vibe.
+
+→ pick a file on the left` },
+  { name: 'code_reviewer.py', lang: 'Python', c: '#86c9ff', code: `# AI code reviewer · Collaborative Software & Development Club
+# Trained on 700+ past pull requests to catch pattern violations.
+
+class CodeReviewer:
+    training_data = "700+ past PRs"
+    pilot_team = 4
+
+    def review(self, pull_request):
+        # In the pilot it flagged issues in 8 of 10 test PRs
+        # that a standard linter missed.
+        return self.model.find_pattern_violations(pull_request)
+
+# Status: findings presented to the club.` },
+  { name: 'doc-bot.yml', lang: 'YAML', c: '#ff7d9c', code: `# Doc-Bot · documentation that writes itself
+# Built with GitHub Actions + the Confluence and Claude APIs.
+
+name: doc-bot
+on: [push]
+jobs:
+  document:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the code, write the docs
+        run: doc-bot --publish confluence
+
+# Used by ~30 robotics team members across their repos,
+# and it helps new members get up to speed.` },
+  { name: 'sports_predictor.ts', lang: 'TypeScript', c: '#9ff0c9', code: `// Sports prediction platform · TensorFlow + Node.js
+const leagues = 5;
+const matchRecordsScraped = 25_000; // via my own scraping pipeline
+
+export async function predict(game: Game): Promise<Outcome> {
+  const features = await stats.for(game.home, game.away);
+  return model.predict(features); // 75% accuracy on game outcomes
+}
+
+// Used by Investment Club members for market analysis.` },
+  { name: 'robot_tour.cpp', lang: 'C++', c: '#958ff4', code: `// Robot Tour · Science Olympiad (Build Coordinator)
+// Taught myself Raspberry Pi from online resources.
+
+void loop() {
+  while (!atTarget()) {
+    followPath();
+    correctDrift();
+  }
+  celebrate(); // placed 11th at state
+}
+
+// Also researched and built devices for Codebusters and Wind Power.` }
+];
+const SKILLS = [
+  ['Python', 'languages', 'AI OWL pipelines'], ['TypeScript', 'languages', 'Sports predictor'], ['JavaScript', 'languages', ''], ['SQL', 'languages', 'Primalytics'], ['C++', 'languages', ''], ['C#', 'languages', ''],
+  ['RAG workflows', 'ai_data', 'Flash PD'], ['LLM training', 'ai_data', 'AI code reviewer'], ['TensorFlow', 'ai_data', 'Sports predictor'], ['Claude API', 'ai_data', 'Doc-Bot'], ['BigQuery', 'ai_data', 'AI OWL sales chatbot'], ['Airbyte', 'ai_data', ''],
+  ['Node.js', 'backend', 'Sports predictor'], ['DynamoDB', 'backend', 'Flash PD'], ['PostgreSQL', 'backend', 'Primalytics'], ['AWS', 'backend', ''], ['Docker', 'backend', ''],
+  ['React', 'frontend_tools', ''], ['Figma', 'frontend_tools', 'Primalytics'], ['GitHub Actions', 'frontend_tools', 'Doc-Bot'], ['Git', 'frontend_tools', ''], ['Cursor', 'frontend_tools', ''], ['Excel', 'frontend_tools', '']
+];
+const CATS = { all: ['All', '#2c3187'], languages: ['Languages', '#3b82dd'], ai_data: ['AI & data', '#5c55c6'], backend: ['Backend & cloud', '#2f9b91'], frontend_tools: ['Frontend & tools', '#d2406a'] };
+const SPREADS = [
+  [`<p class="hand">Hi, I’m Neel.</p><p class="big">I build AI software for people doing serious work.</p><p>Investigators sorting through evidence. Teams buried in data. I like the moment software makes a hard job feel lighter.</p>`,
+   `<h3>The short version</h3><ul><li>Software engineer at Flash AI</li><li>Computer Science &amp; Engineering at Ohio State</li><li>Specializing in artificial intelligence</li><li>Minor in philosophy</li><li>Based in Columbus, Ohio</li></ul><p class="note" style="font-size:13px;color:var(--soft);margin-top:14px">Draft copy. Rewrite it in your own voice.</p>`],
+  [`<h3>What I study</h3><p>Computer Science &amp; Engineering at The Ohio State University, with an AI specialization.</p><p><b>Coursework so far:</b> Software I, Intro to Programming, Calculus I &amp; II, Fundamentals of Engineering I &amp; II.</p>`,
+   `<h3>Why philosophy?</h3><p class="big" style="font-size:clamp(18px,2vw,26px)">Because “does it work?” is only half the question.</p><p>The other half is what these systems are actually doing, and whether we should trust them. The minor keeps me honest about that.</p>`],
+  [`<h3>Outside of work</h3><div class="facts"><div class="fact"><b>12</b><span>years of karate</span></div><div class="fact"><b>6th</b><span>nationally in division</span></div><div class="fact"><b>2×</b><span>national qualifier</span></div></div><p>Black belt with the U.S. National Karate Federation. I’ve also helped teach 30 students.</p>`,
+   `<h3>Also</h3><ul><li><b>Cello.</b> Still practicing.</li><li><b>Arduinos and Raspberry Pis.</b> Hence the board.</li><li><b>Science Olympiad</b> build coordinator and 2× state qualifier.</li><li><b>Collaborative Software &amp; Development Club</b> member.</li></ul><p class="hand" style="margin-top:16px">Thanks for reading.</p>`]
+];
+
+/* ================= sections ================= */
+const SECTIONS = {
+  experience: { bg: '#2c3187', title: 'Experience', sub: 'Take the elevator. Each floor is a place I’ve worked, newest at the top.',
+    html: () => `<div class="elev"><div class="panel"><div class="disp"><span id="flr">3</span><i class="arw" id="arw"></i><small>FLOOR</small></div>
+      <div class="fbs">${FLOORS.map(f => `<button class="fb" data-f="${f.n}"><span class="num">${f.n}</span><span><b>${f.co}</b><span class="r">${f.role}</span></span></button>`).join('')}</div>
+      <p class="plate">Career elevator · capacity: one engineer</p></div>
+      <div class="shaft closed" id="shaft"><div class="door l"></div><div class="door r"></div><div class="room" id="room"></div></div></div>`,
+    init(root) {
+      let cur = 3, busy = false;
+      const room = root.querySelector('#room'), shaft = root.querySelector('#shaft'), flr = root.querySelector('#flr'), arw = root.querySelector('#arw');
+      const fill = n => { const f = FLOORS.find(x => x.n === n); room.innerHTML = `<div class="floorline"><span>Floor ${f.n}</span><span>${f.when}</span></div><h3>${f.co}</h3><p class="role">${f.role}</p><ul>${f.items.map(i => `<li>${i}</li>`).join('')}</ul><div class="tags">${f.tags.map(t => `<span>${t}</span>`).join('')}</div>`; root.querySelectorAll('.fb').forEach(b => b.classList.toggle('on', +b.dataset.f === n)); };
+      fill(3); setTimeout(() => { shaft.classList.remove('closed'); sfx.ding(); }, 750);
+      root.querySelectorAll('.fb').forEach(btn => btn.onclick = () => {
+        const to = +btn.dataset.f; if (busy || to === cur) return; busy = true; sfx.tick();
+        root.querySelectorAll('.fb').forEach(b => b.classList.toggle('on', b === btn));
+        shaft.classList.add('closed');
+        setTimeout(() => {
+          arw.className = 'arw ' + (to > cur ? 'up' : 'down'); let f = cur;
+          const step = setInterval(() => { f += to > cur ? 1 : -1; flr.textContent = f; sfx.tick();
+            if (f === to) { clearInterval(step); cur = to; fill(to); setTimeout(() => { arw.className = 'arw'; shaft.classList.remove('closed'); sfx.ding(); busy = false; }, 300); } }, 520);
+        }, 520);
+      });
+    } },
+  projects: { bg: '#5c55c6', title: 'Projects', sub: 'Side projects, written as tiny programs. The comments are the facts.',
+    html: () => `<div class="ed"><div class="tbar"><span class="dots"><i></i><i></i><i></i></span><span>~/neel/projects</span></div>
+      <div class="edm"><div class="ex"><p>EXPLORER</p><p style="color:#c9cbf5">▾ projects</p>${FILES.map((f, i) => `<button class="fi" data-i="${i}"><i style="background:${f.c}"></i>${f.name}</button>`).join('')}</div>
+      <div class="pane"><div class="tabs">${FILES.map((f, i) => `<button class="tab" data-i="${i}">${f.name}</button>`).join('')}</div><div class="code" id="code" tabindex="0"></div></div></div>
+      <div class="sbar"><span id="sbl">README.md</span><span id="sbr">Markdown · UTF-8 · snippets are illustrative</span></div></div>`,
+    init(root) {
+      const code = root.querySelector('#code'); let timers = [];
+      const TOK = /(#.*$|\/\/.*$)|("[^"]*"|'[^']*')|\b(\d[\d_]*)\b|\b(def|class|return|self|const|export|async|function|await|void|while|if|for|import|from|name|on|jobs|steps|uses|run|runs-on|Promise)\b/g;
+      const hl = (line, md) => {
+        if (md) return /^#/.test(line) ? `<b class="hd">${esc(line)}</b>` : esc(line).replace(/(→.*)/, '<b class="st">$1</b>');
+        let out = '', last = 0, m; TOK.lastIndex = 0;
+        while ((m = TOK.exec(line))) { out += esc(line.slice(last, m.index)); const cls = m[1] ? 'cm' : m[2] ? 'st' : m[3] ? 'nu' : 'kw'; out += `<b class="${cls}">${esc(m[0])}</b>`; last = TOK.lastIndex; if (m[0] === '') TOK.lastIndex++; }
+        return out + esc(line.slice(last));
+      };
+      const show = i => {
+        timers.forEach(clearTimeout); timers = []; const f = FILES[i], md = f.lang === 'Markdown';
+        root.querySelectorAll('.fi,.tab').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+        root.querySelector(`.tab[data-i="${i}"]`).scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        root.querySelector('#sbl').textContent = f.name; root.querySelector('#sbr').textContent = `${f.lang} · UTF-8 · snippets are illustrative`;
+        code.innerHTML = ''; const lines = f.code.split('\n');
+        lines.forEach((l, n) => timers.push(setTimeout(() => {
+          const caret = code.querySelector('.caret'); if (caret) caret.remove();
+          code.insertAdjacentHTML('beforeend', `<div class="ln"><span>${n + 1}</span><span>${hl(l, md) || ' '}${n === lines.length - 1 ? '<i class="caret"></i>' : ''}</span></div>`);
+          if (n % 2 === 0) sfx.tick();
+        }, 120 + n * 55)));
+      };
+      root.querySelectorAll('.fi,.tab').forEach(b => b.onclick = () => show(+b.dataset.i));
+      show(0);
+    } },
+  skills: { bg: '#3b82dd', title: 'Skills', sub: 'Query the database. Pick a category, or filter by name.',
+    html: () => `<div class="db"><div class="dbh"><span><b>neel@portfolio</b>:skills_db</span><span>${SKILLS.length} rows · read-only</span></div>
+      <div class="qwrap"><div class="cats">${Object.entries(CATS).map(([k, [l]]) => `<button class="cat" data-c="${k}">${l}</button>`).join('')}</div>
+      <div class="q" id="q" aria-live="polite"></div><input class="filter" id="flt" placeholder="filter by name, e.g. sql" aria-label="Filter skills by name" autocomplete="off"></div>
+      <div class="tbl"><table><thead><tr><th>skill</th><th>category</th><th>used_in</th></tr></thead><tbody id="rows"></tbody></table></div><div class="meta" id="meta"></div></div>`,
+    init(root) {
+      let cat = 'all', qt = []; const q = root.querySelector('#q'), rows = root.querySelector('#rows'), meta = root.querySelector('#meta'), flt = root.querySelector('#flt');
+      const sql = () => { const f = flt.value.trim().replace(/'/g, ''); const w = [cat !== 'all' ? `category = '${cat}'` : '', f ? `skill ILIKE '%${f}%'` : ''].filter(Boolean);
+        return `SELECT skill, category, used_in\nFROM neel.skills${w.length ? '\nWHERE ' + w.join(' AND ') : ''}\nORDER BY category;`; };
+      const paint = s => esc(s).replace(/\b(SELECT|FROM|WHERE|AND|ORDER BY|ILIKE)\b/g, '<span class="kw">$1</span>').replace(/(&#39;.*?&#39;)/g, '<span class="st">$1</span>');
+      const run = (typed) => {
+        qt.forEach(clearTimeout); qt = []; const s = sql();
+        root.querySelectorAll('.cat').forEach(b => b.classList.toggle('on', b.dataset.c === cat));
+        const done = () => {
+          const f = flt.value.trim().toLowerCase(), t0 = performance.now();
+          const r = SKILLS.filter(([n, c]) => (cat === 'all' || c === cat) && n.toLowerCase().includes(f));
+          rows.innerHTML = r.map(([n, c, u], i) => `<tr style="animation-delay:${i * 35}ms"><td>${esc(n)}</td><td><span class="pill" style="background:${CATS[c][1]}1f;color:${CATS[c][1]}">${c}</span></td><td>${u ? esc(u) : '<span style="color:var(--soft)">—</span>'}</td></tr>`).join('') || `<tr><td colspan="3" style="color:var(--soft)">0 rows. Try a shorter filter.</td></tr>`;
+          meta.textContent = `→ ${r.length} row${r.length === 1 ? '' : 's'} in ${((performance.now() - t0) / 1000 + .002).toFixed(3)} s`;
+        };
+        if (!typed) { q.innerHTML = paint(s); done(); return; }
+        q.textContent = ''; [...s].forEach((ch, i) => qt.push(setTimeout(() => { q.innerHTML = paint(s.slice(0, i + 1)) + '<i class="caret"></i>'; if (i % 3 === 0) sfx.tick(); if (i === s.length - 1) { q.innerHTML = paint(s); done(); } }, i * 14)));
+      };
+      root.querySelectorAll('.cat').forEach(b => b.onclick = () => { cat = b.dataset.c; run(true); });
+      flt.oninput = () => run(false);
+      run(true);
+    } },
+  about: { bg: '#ec5680', title: 'About', sub: 'A short book. Click a page, or use the arrow keys, to turn it.',
+    html: () => {
+      const pgs = SPREADS.flat(), n = SPREADS.length;
+      let leaves = ''; for (let i = 0; i < n - 1; i++) leaves += `<div class="leaf" data-i="${i}"><div class="f bk">${pgs[i * 2 + 1]}<span class="pgnum">${i * 2 + 2}</span></div><div class="b bk">${pgs[i * 2 + 2]}<span class="pgnum">${i * 2 + 3}</span></div></div>`;
+      return `<div class="book" id="book"><div class="pg l bk">${pgs[0]}<span class="pgnum">1</span></div><div class="pg r bk">${pgs[pgs.length - 1]}<span class="pgnum">${pgs.length}</span></div>${leaves}</div>
+        <div class="bnav"><button class="btn" id="prev">← Previous</button><button class="btn" id="next">Next page →</button></div>`;
+    },
+    init(root) {
+      const leaves = [...root.querySelectorAll('.leaf')], n = leaves.length; let at = 0;
+      const z = () => leaves.forEach((l, i) => l.style.zIndex = l.classList.contains('flipped') ? i + 1 : n - i + 10);
+      const upd = () => { root.querySelector('#prev').disabled = at === 0; root.querySelector('#next').disabled = at === n; };
+      const go = d => { if (d > 0 && at < n) { const l = leaves[at]; l.style.zIndex = 50; l.classList.add('flipped'); at++; setTimeout(z, 1000); swoosh(); }
+        else if (d < 0 && at > 0) { at--; const l = leaves[at]; l.style.zIndex = 50; l.classList.remove('flipped'); setTimeout(z, 1000); swoosh(); } upd(); };
+      leaves.forEach((l, i) => l.onclick = () => go(l.classList.contains('flipped') ? -1 : 1));
+      root.querySelector('#prev').onclick = () => go(-1); root.querySelector('#next').onclick = () => go(1);
+      root._key = e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
+      z(); upd();
+    } },
+  contact: { bg: '#ffd23f', fg: '#262a63', title: 'Contact', sub: 'Write me a postcard. It opens in your own email app, ready to send.',
+    html: () => `<div class="pcw"><div class="pc"><div class="l"><span class="hand">Hi Neel,</span><textarea id="msg" placeholder="Write me something…" aria-label="Your message"></textarea><input id="from" placeholder="From: your name" aria-label="Your name" autocomplete="name"></div>
+      <div class="r"><div class="rtop"><p class="pcl"><b>POST CARD</b>greetings from the board</p><div class="stamp"><svg viewBox="0 0 80 94"><rect width="80" height="94" fill="#86c9ff"/><polygon points="40,30 72,48 40,66 8,48" fill="#47beb3"/><polygon points="8,48 40,66 40,72 8,54" fill="#2f9b91"/><polygon points="40,66 72,48 72,54 40,72" fill="#237d75"/><polygon points="36,44 48,51 40,56 28,49" fill="#2d2547"/><text x="40" y="20" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="12" fill="#2c3187">NM</text><text x="40" y="88" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="9" fill="#2c3187">COLUMBUS</text></svg></div></div>
+      <svg class="pm" id="pm" viewBox="0 0 150 150"><defs><path id="pmc" d="M75 20a55 55 0 1 1 0 110a55 55 0 1 1 0-110"/></defs><circle cx="75" cy="75" r="62" fill="none" stroke="#2c3187" stroke-width="4"/><circle cx="75" cy="75" r="40" fill="none" stroke="#2c3187" stroke-width="2"/><text font-family="Fredoka" font-weight="700" font-size="15" fill="#2c3187" letter-spacing="2"><textPath href="#pmc">COLUMBUS · OHIO · NEEL MAIL ·</textPath></text><text x="75" y="80" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#2c3187">STAMPED</text></svg>
+      <div class="addr hand"><div>Neel Mawalkar</div><div style="font-size:.8em;word-break:break-all">mawalkarneel@gmail.com</div><div style="font-size:.8em">Columbus, Ohio</div></div></div></div>
+      <div class="pcact"><button class="btn" id="send">Send with my email app</button><button class="btn alt" id="cp">Copy email address</button></div><p class="status" id="st" role="status"></p></div>`,
+    init(root) {
+      const st = root.querySelector('#st');
+      root.querySelector('#send').onclick = () => {
+        const msg = root.querySelector('#msg').value.trim(), from = root.querySelector('#from').value.trim();
+        if (!msg) { st.textContent = 'Write a line or two first.'; root.querySelector('#msg').focus(); return; }
+        root.querySelector('#pm').classList.add('on'); sfx.thunk();
+        const a = document.createElement('a'); a.href = `mailto:mawalkarneel@gmail.com?subject=${encodeURIComponent('Hello from your website' + (from ? ' (' + from + ')' : ''))}&body=${encodeURIComponent(msg + (from ? '\n\n— ' + from : ''))}`; a.click();
+        st.textContent = 'Stamped. Your email app should open with this message. If it didn’t, write to mawalkarneel@gmail.com.';
+      };
+      root.querySelector('#cp').onclick = () => navigator.clipboard.writeText('mawalkarneel@gmail.com').then(() => st.textContent = 'Copied: mawalkarneel@gmail.com', () => st.textContent = 'Couldn’t copy. The address is mawalkarneel@gmail.com.');
+    } }
+};
+
+/* ================= portal ================= */
+const $ = s => document.querySelector(s), body = document.body, portal = $('#portal'), pwrap = $('#pwrap');
+let current = null, lastFocus = null;
+let toastT; const toast = m => { const t = $('.toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200); };
+function openSection(id, ox, oy) {
+  const s = SECTIONS[id]; if (!s) return; current = id; lastFocus = document.activeElement;
+  portal.style.setProperty('--pbg', s.bg); portal.style.setProperty('--pfg', s.fg || '#fff');
+  portal.style.setProperty('--ox', (ox ?? innerWidth / 2) + 'px'); portal.style.setProperty('--oy', (oy ?? innerHeight / 2) + 'px');
+  pwrap.innerHTML = `<h2 class="ptitle">${s.title}</h2><p class="psub">${s.sub}</p>${s.html()}`;
+  portal.scrollTop = 0; portal.classList.add('open'); portal.setAttribute('aria-hidden', 'false'); sfx.open();
+  pwrap._key = null; s.init(pwrap); setTimeout(() => $('#back').focus({ preventScroll: true }), 400);
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+}
+function closeSection() {
+  if (!current) return; current = null; portal.classList.remove('open'); portal.setAttribute('aria-hidden', 'true'); sfx.out();
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  setTimeout(() => { if (!current) pwrap.innerHTML = ''; }, 600); if (lastFocus) lastFocus.focus({ preventScroll: true });
+}
+$('#back').onclick = closeSection;
+scene.querySelectorAll('.obj').forEach(o => {
+  const go = () => { const r = o.querySelector('.lift').getBoundingClientRect(); openSection(o.dataset.page, r.left + r.width / 2, r.top + r.height / 2); };
+  o.addEventListener('click', go); o.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-open]'); if (b) { if (!live) powerOn(); openSection(b.dataset.open); }
+  if (e.target.closest('#resume')) toast('On the real site this downloads your resume, with no graduation year on it.');
+});
+$('#snd').onclick = e => { muted = !muted; e.target.textContent = muted ? 'Sound off' : 'Sound on'; e.target.setAttribute('aria-pressed', !muted); };
+
+/* ================= power on / off ================= */
+let live = false, typeT = [];
+function typeInto(el, s, d0) { el.textContent = ''; [...s].forEach((ch, i) => typeT.push(setTimeout(() => el.textContent += ch, d0 + i * 55))); }
+function powerOn() {
+  if (live) return; live = true; mode = 'plug'; body.classList.add('plugged'); sfx.click();
+  setTimeout(() => { body.classList.add('live'); sfx.boot(); [0, 1, 2, 3, 4].forEach(i => sfx.pop(.95 + i * .16)); }, 220);
+  typeInto(o1, 'hi, i’m neel', 700); typeInto(o2, '> online_', 1500);
+  const h = location.hash.slice(1); if (SECTIONS[h]) setTimeout(() => openSection(h), 1900);
+}
+function powerOff() { live = false; typeT.forEach(clearTimeout); typeT = []; body.classList.remove('plugged', 'live'); closeSection(); sfx.out(); }
+
+/* ================= the cable ================= */
+const W = { sh: $('#wSh'), mn: $('#wMain'), hi: $('#wHi'), pu: $('#wPulse') }, hang = $('#hang');
+let mode = 'hang', tip = { x: innerWidth * .7, y: -200 }, vel = { x: 0, y: 0 }, drag = null, ptr = { x: 0, y: 0 };
+const toScr = (x, y) => { const m = scene.getScreenCTM(); return { x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f }; };
+hang.addEventListener('pointerdown', e => { e.preventDefault(); mode = 'drag'; drag = { ox: e.clientX - tip.x, oy: e.clientY - tip.y }; ptr = { x: e.clientX, y: e.clientY }; tone(600, .05, 'sine', .03); });
+splug.addEventListener('pointerdown', e => { e.preventDefault(); tip = { ...toScr(...P(4.45, -1, Z + .3)) }; powerOff(); mode = 'drag'; drag = { ox: e.clientX - tip.x, oy: e.clientY - tip.y }; ptr = { x: e.clientX, y: e.clientY }; });
+addEventListener('pointermove', e => ptr = { x: e.clientX, y: e.clientY });
+addEventListener('pointerup', e => {
+  if (mode !== 'drag') return; tip = { x: e.clientX - drag.ox, y: e.clientY - drag.oy }; drag = null;
+  const port = toScr(...P(4.45, -1, Z + .3)), sc = scene.getScreenCTM().a;
+  if (Math.hypot(tip.x - port.x, tip.y - port.y) < 55 * sc + 30) powerOn(); else mode = 'hang';
+});
+$('#skip').onclick = () => { mode = 'fly'; };
+
+function frame(t) {
+  const m = scene.getScreenCTM(), sc = m.a, port = toScr(...P(4.45, -1, Z + .3)), exit = toScr(...P(6.3, -1, Z + .3));
+  const A = { x: Math.min(innerWidth - 30, port.x + 150 * sc), y: -30 };
+  const rest = { x: A.x - 40 * sc + Math.sin(t / 1300) * 10 * sc, y: Math.max(150, port.y - 250 * sc) };
+  if (mode === 'drag') { tip.x += (ptr.x - drag.ox - tip.x) * .55; tip.y += (ptr.y - drag.oy - tip.y) * .55; }
+  else if (mode === 'fly') { tip.x += (port.x - tip.x) * .12; tip.y += (port.y - tip.y) * .12; if (Math.hypot(port.x - tip.x, port.y - tip.y) < 3) powerOn(); }
+  else if (mode === 'hang') { vel.x = (vel.x + (rest.x - tip.x) * .07) * .8; vel.y = (vel.y + (rest.y - tip.y) * .07) * .8; tip.x += vel.x; tip.y += vel.y; }
+  let d;
+  if (mode === 'plug') {
+    const c2 = { x: exit.x + .866 * 150 * sc, y: exit.y + .5 * 150 * sc };
+    d = `M${A.x} ${A.y}C${A.x} ${A.y + (exit.y - A.y) * .9} ${c2.x} ${c2.y} ${exit.x} ${exit.y}`;
+  } else {
+    const ang = Math.atan2(tip.x - A.x, Math.max(40, tip.y - A.y)) * .5, top = { x: tip.x - 92 * sc * Math.sin(ang), y: tip.y - 92 * sc * Math.cos(ang) };
+    const L = Math.hypot(top.x - A.x, top.y - A.y);
+    d = `M${A.x} ${A.y}C${A.x} ${A.y + L * .4} ${top.x} ${top.y - L * .35} ${top.x} ${top.y}`;
+    hang.setAttribute('transform', `translate(${tip.x} ${tip.y}) rotate(${-ang * 57.3}) scale(${sc})`);
+  }
+  for (const k in W) W[k].setAttribute('d', d);
+  W.sh.style.strokeWidth = 16 * sc; W.mn.style.strokeWidth = 12 * sc; W.hi.style.strokeWidth = 3 * sc; W.hi.setAttribute('transform', `translate(${-3 * sc} 0)`);
+  W.pu.style.strokeWidth = 4 * sc; W.pu.style.opacity = live ? .9 : 0; W.pu.style.strokeDashoffset = -t * .12;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ================= keys + one quiet extra ================= */
+console.log('%cHi, fellow developer.%c\nThis site boots from a single USB cable. One hidden extra: the Konami code.', 'font:700 16px Fredoka,sans-serif;color:#2c3187', 'font:14px Nunito,sans-serif');
+const KON = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a']; let ks = [];
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSection();
+  if (current && pwrap._key) pwrap._key(e);
+  if (e.target.closest && e.target.closest('input,textarea')) return;
+  ks = [...ks, e.key.toLowerCase()].slice(-10);
+  if (ks.join() === KON.join() && live && !current) { ks = []; scene.classList.remove('party'); void scene.getBBox(); scene.classList.add('party'); [523, 659, 784, 1047].forEach((f, i) => tone(f, .12, 'square', .025, i * .07)); setTimeout(() => scene.classList.remove('party'), 1700); toast('Firmware updated. Everything is fine.'); }
+});
+}
+</script>
+</body>
+</html>
