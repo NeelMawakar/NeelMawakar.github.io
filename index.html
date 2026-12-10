@@ -218,7 +218,7 @@ td:first-child{font-weight:800}
 <body>
 <header class="top">
   <div class="me"><h1>Neel Mawalkar</h1><p>Software engineer building AI tools that help investigators and analysts move faster.</p></div>
-  <div class="acts"><button class="btn ghost" id="snd" aria-pressed="true">Sound on</button><button class="btn" id="resume">Resume ↓</button></div>
+  <div class="acts"><button class="btn ghost" id="snd" aria-pressed="true">Sound on</button><a class="btn" id="resume" href="resume.pdf" download="Neel-Mawalkar-Resume.pdf">Resume ↓</a></div>
 </header>
 <main class="stage"><svg id="scene" viewBox="-520 -410 1040 760" role="img" aria-label="An isometric microcontroller board. Plug in the cable to bring the site online."></svg></main>
 <nav class="sr" aria-label="Sections"><button data-open="experience">Experience</button><button data-open="projects">Projects</button><button data-open="skills">Skills</button><button data-open="about">About</button><button data-open="contact">Contact</button></nav>
@@ -372,15 +372,27 @@ scene.innerHTML = `<ellipse cx="0" cy="18" rx="510" ry="300" fill="#ff8c79"/><el
 const o1 = document.getElementById('o1'), o2 = document.getElementById('o2'), splug = document.getElementById('splug');
 
 /* ================= sound (synthesized, quiet) ================= */
-let ac, muted = false;
+let ac, out, muted = false;
+// One shared context, started on the first click or key press (browsers block audio before that).
+// Everything runs through a master gain and a gentle compressor so it is audible on laptop speakers.
+function audio() {
+  if (!ac) {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    ac = new AC(); const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
+    out = ac.createGain(); out.gain.value = 4; out.connect(comp).connect(ac.destination);
+  }
+  if (ac.state !== 'running') ac.resume();
+  return ac;
+}
+['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => audio(), { capture: true, passive: true }));
 function tone(f, d = .12, type = 'sine', v = .05, delay = 0, f2) {
   if (muted) return; try {
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    if (!audio()) return;
     const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + .03);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(out); o.start(t); o.stop(t + d + .03);
   } catch (e) {}
 }
-function swoosh(v = .05) { if (muted) return; try { ac = ac || new AudioContext(); const n = ac.sampleRate * .35, buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n); const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = buf; f.type = 'bandpass'; f.frequency.value = 1400; g.gain.value = v; s.connect(f).connect(g).connect(ac.destination); s.start(); } catch (e) {} }
+function swoosh(v = .05) { if (muted) return; try { if (!audio()) return; const n = ac.sampleRate * .35, buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n); const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = buf; f.type = 'bandpass'; f.frequency.value = 1400; g.gain.value = v; s.connect(f).connect(g).connect(out); s.start(); } catch (e) {} }
 const sfx = {
   click: () => { tone(1500, .03, 'square', .02); tone(220, .08, 'sine', .07, .01, 120); },
   boot: () => [392, 523, 659, 784].forEach((f, i) => tone(f, .22, 'triangle', .045, .25 + i * .1)),
@@ -622,9 +634,9 @@ scene.querySelectorAll('.obj').forEach(o => {
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-open]'); if (b) { if (!live) powerOn(); openSection(b.dataset.open); }
-  if (e.target.closest('#resume')) toast('On the real site this downloads your resume, with no graduation year on it.');
+  
 });
-$('#snd').onclick = e => { muted = !muted; e.target.textContent = muted ? 'Sound off' : 'Sound on'; e.target.setAttribute('aria-pressed', !muted); };
+$('#snd').onclick = e => { muted = !muted; e.target.textContent = muted ? 'Sound off' : 'Sound on'; e.target.setAttribute('aria-pressed', !muted); if (!muted) sfx.pop(0); };
 
 /* ================= power on / off ================= */
 let live = false, typeT = [];
