@@ -3,13 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Neel Mawalkar</title>
+<title>Neel Mawalkar | Software Engineer</title>
+<meta name="description" content="Neel Mawalkar is a software engineer in Columbus, Ohio, building AI tools for investigators and analysts. Experience, projects, resume and contact.">
+<meta property="og:title" content="Neel Mawalkar | Software Engineer">
+<meta property="og:description" content="AI tools, distributed systems and machine learning projects.">
+<meta property="og:url" content="https://neelmawalkar.tech/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232c3187'/%3E%3Cpath d='M16 7l10 6-10 6-10-6z' fill='%2347beb3'/%3E%3Cpath d='M6 13l10 6v6L6 19z' fill='%232f9b91'/%3E%3Cpath d='M26 13l-10 6v6l10-6z' fill='%23237d75'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://neelmawalkar.tech/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE   confident, friendly, tidy: a studio illustration, not a toy box
-   IDEA    an unpowered dev board; one USB cable from above boots it, and the portfolio comes online around it
+   IDEA    a dev board that boots on load, and the portfolio comes online around it; the USB cable can still be unplugged
    PICTURE isometric board on a coral floor; five objects rise, and each opens its own little world
    COLOUR  coral ground, teal board, navy / blue / violet / pink / yellow objects, cream paper
    TYPE    Fredoka display, Nunito text, JetBrains Mono for code, Caveat for handwriting
@@ -27,8 +33,11 @@ button{font:inherit;color:inherit}
 .top{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px max(3.5vw,16px);z-index:30;pointer-events:none}
 .top>*{pointer-events:auto}
 .me h1{color:#fff;font-size:clamp(24px,2.8vw,34px);font-weight:700}
-.me p{margin:6px 0 0;color:#fff;font-weight:700;max-width:46ch;opacity:0;transform:translateY(-6px);transition:.6s .9s}
+.me p{margin:6px 0 0;color:#fff;font-weight:700;max-width:36ch;opacity:0;transform:translateY(-6px);transition:.6s .9s}
 .live .me p{opacity:.92;transform:none}
+.links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:12px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--navy);color:#fff;font-weight:800;font-size:15px;text-decoration:none;transition:transform .15s}
+.links a:hover{transform:translateY(-2px)}.links svg{width:18px;height:18px;flex:none}
 .acts{display:flex;gap:8px}
 .btn{border:0;border-radius:999px;min-height:44px;padding:10px 18px;font-weight:800;font-size:15px;cursor:pointer;background:#fff;color:var(--navy);box-shadow:0 4px 0 rgb(0 0 0/.14);transition:transform .15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgb(0 0 0/.14)}
@@ -80,8 +89,8 @@ button{font:inherit;color:inherit}
 .portal.open{clip-path:circle(150vmax at var(--ox,50%) var(--oy,50%));visibility:visible;transition:clip-path .75s cubic-bezier(.7,0,.2,1),visibility 0s}
 .pbar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:18px max(3.5vw,16px);z-index:5;pointer-events:none}
 .pbar>*{pointer-events:auto}
-.back{border:0;background:rgb(255 255 255/.16);color:inherit;border-radius:999px;min-height:44px;padding:8px 18px 8px 14px;font-weight:800;cursor:pointer}
-.back:hover{background:rgb(255 255 255/.28)}
+.back{border:0;background:#1b1d4a;color:#fff;border-radius:999px;min-height:44px;padding:8px 18px 8px 14px;font-weight:800;cursor:pointer}
+.back:hover{background:#2c3187}
 .pin{min-height:calc(100% - 80px);display:grid;place-items:center;padding:8px max(3.5vw,16px) 48px}
 .ptitle{font-size:clamp(34px,5vw,56px);font-weight:700;margin-bottom:6px}
 .psub{margin:0 0 26px;font-weight:700;opacity:.85;max-width:52ch}
@@ -113,29 +122,43 @@ button{font:inherit;color:inherit}
 .room .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .room .tags span{background:#eef0ff;color:var(--navy);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px}
 
-/* projects: editor */
-.ed{height:min(600px,calc(100dvh - 270px));min-height:420px;background:#1b1d4a;border-radius:20px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;box-shadow:0 30px 60px -22px rgb(0 0 0/.7);color:#e6e7ff;font:14px/1.75 var(--mono)}
-.tbar{display:flex;align-items:center;gap:14px;padding:10px 14px;background:#14163a;font-size:13px;color:#9a9cd0}
-.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;background:#ff7d9c}.dots i:nth-child(2){background:#ffd23f}.dots i:nth-child(3){background:#9ff0c9}
-.edm{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:0}
-.ex{background:#16183d;padding:12px 8px;overflow:auto;font-size:13px}
-.ex p{margin:2px 8px 8px;color:#7d80bd;font-weight:600}
-.fi{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:#c9cbf5;padding:6px 10px;border-radius:8px;cursor:pointer;font:inherit;text-align:left}
-.fi:hover{background:#22255a}.fi.on{background:#2a2e6e;color:#fff}
-.fi i{width:9px;height:9px;border-radius:3px;flex:none}
-.pane{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
-.tabs{display:flex;background:#16183d;overflow-x:auto;scrollbar-width:none}
-.tab{padding:9px 16px;border:0;background:transparent;color:#8d90c7;cursor:pointer;font:inherit;font-size:13px;white-space:nowrap}
-.tab.on{background:#1b1d4a;color:#fff;box-shadow:inset 0 2px 0 #9ff0c9}
-.code{overflow:auto;padding:14px 0 30px}
-.ln{display:grid;grid-template-columns:52px minmax(0,1fr);white-space:pre-wrap;animation:lnin .25s both}
-@keyframes lnin{from{opacity:0;transform:translateX(-6px)}}
-.ln>span:first-child{color:#4f538f;text-align:right;padding-right:18px;user-select:none}
-.code b{font-weight:400}.kw{color:#ff8fb1}.st{color:#9ff0c9}.nu{color:#ffc86b}.cm{color:#7f84c4;font-style:italic}.hd{color:#ffd23f;font-weight:600!important}
-.caret{display:inline-block;width:8px;height:1.1em;background:#9ff0c9;vertical-align:-3px;animation:blink 1s steps(1) infinite}
-.sbar{display:flex;justify-content:space-between;gap:10px;padding:5px 14px;background:#9ff0c9;color:#1b1d4a;font-size:12px;font-weight:600}
+/* projects: one screen per project */
+.wide{width:min(1200px,100%)}
+.pj{display:grid;grid-template-columns:236px minmax(0,1fr);gap:22px;align-items:start}
+.pjl{position:sticky;top:84px;background:#1b1d4a;border-radius:20px;padding:10px;display:grid;gap:2px}
+.pjb{border:0;background:transparent;color:#fff;border-radius:12px;padding:9px 12px;text-align:left;cursor:pointer;min-height:44px}
+.pjb b{display:block;font-weight:800;line-height:1.3}.pjb span{font-size:13px;color:#b9bcf0}
+.pjb:hover{background:#2a2e6e}.pjb.on{background:#9ff0c9;color:#1b1d4a}.pjb.on span{color:#2b4a55}
+.pjv{background:var(--cream);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -22px rgb(0 0 0/.6);scroll-margin-top:84px}
+.pjv:focus{outline:none}
+.pjh{padding:clamp(20px,3vw,36px) clamp(18px,3vw,38px) 22px}
+.pjt{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.pjt h3{font-size:clamp(28px,3.2vw,40px);font-weight:700}
+.pjv .btn{background:var(--navy);color:#fff}
+.lede{font-size:clamp(17px,1.6vw,20px);line-height:1.5;margin:12px 0 0;max-width:62ch}
+.stats{display:flex;flex-wrap:wrap;gap:14px 38px;margin:22px 0 0}
+.stats div{max-width:200px}.stats b{display:block;font:700 28px/1.1 Fredoka,sans-serif;color:#5148c0}.stats span{font-size:14px;color:#54588a;line-height:1.35;display:block;margin-top:3px}
+.shots{padding:0 clamp(18px,3vw,38px);display:grid;gap:20px}
+.shots figure{margin:0}.shot{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #d9cbbd,0 14px 26px -16px rgb(38 42 99/.55)}
+.shot img{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:#54588a;margin-top:9px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.pjd{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;padding:26px clamp(18px,3vw,38px) 36px}
+.pjd h4{font:700 19px Fredoka,sans-serif;margin:0 0 8px}
+.pjd ul{margin:0;padding-left:1.1em;max-width:64ch}.pjd li{margin:8px 0}
+.stk{display:flex;flex-wrap:wrap;gap:7px}.stk span{background:#e9e8fb;color:var(--navy);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px}
+.ch{background:#fff;border-radius:14px;padding:20px clamp(14px,2vw,24px);box-shadow:0 0 0 1px #eadccd}
+.ch h4{font:700 18px/1.3 Fredoka,sans-serif;margin:0 0 14px}
+.br{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr);gap:4px 14px;align-items:center;margin:9px 0;font-size:15px}
+.br .tk{display:flex;align-items:center;gap:10px;border-left:1px solid #c9c4d6}
+.br i{display:block;height:18px;border-radius:0 4px 4px 0;background:#5c55c6;flex:none}
+.br em{font-style:normal;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.zoom{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;cursor:zoom-out}
+.zoom[open]{display:grid;place-items:center}.zoom::backdrop{background:rgb(20 22 58/.9)}
+.zoom img{max-width:96vw;max-height:92dvh;border-radius:10px}
 
 /* skills: query console */
+.caret{display:inline-block;width:8px;height:1.1em;background:#9ff0c9;vertical-align:-3px;animation:blink 1s steps(1) infinite}
 .db{background:var(--cream);color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -25px rgb(0 0 0/.55)}
 .dbh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 20px;background:#1b1d4a;color:#c9cbf5;font:13px var(--mono)}
 .dbh b{color:#9ff0c9;font-weight:600}
@@ -204,9 +227,12 @@ td:first-child{font-weight:800}
 .status{min-height:24px;font-weight:800;text-align:center;max-width:60ch}
 
 @media(max-width:760px){
-  .me p{max-width:24ch;font-size:14px}
+  .top{padding-top:16px}.me p{max-width:24ch;font-size:14px}.links a{padding:6px 14px;font-size:14px}
+  .acts{flex:none;flex-direction:column-reverse;align-items:flex-end}
+  #scene{width:126vw;margin-top:70px;justify-self:start;margin-left:-13vw}
+  .book{display:flex;flex-direction:column}.book>.pg.r{order:9}
   .elev{grid-template-columns:1fr;gap:20px}.panel .fbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.fb{flex-direction:column;text-align:center;gap:6px}.fb span.r{display:none}.plate{display:none}
-  .edm{grid-template-columns:1fr}.ex{display:none}.ed{font-size:12.5px}
+  .pj{grid-template-columns:minmax(0,1fr);gap:14px}.pjl{position:static;display:flex;overflow-x:auto;scrollbar-width:thin}.pjb{flex:none}.pjb span{display:none}.pair,.pjd{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:minmax(0,1fr)}
   .book{aspect-ratio:auto;perspective:none}.book::before,.book::after,.turn{display:none}
   .pg,.leaf,.leaf .f,.leaf .b{position:relative!important;width:auto;height:auto;transform:none!important;border-radius:16px!important;margin-bottom:12px;inset:auto;backface-visibility:visible}
   .leaf{cursor:default}.bnav{display:none}
@@ -217,10 +243,11 @@ td:first-child{font-weight:800}
 </head>
 <body>
 <header class="top">
-  <div class="me"><h1>Neel Mawalkar</h1><p>Software engineer building AI tools that help investigators and analysts move faster.</p></div>
+  <div class="me"><h1>Neel Mawalkar</h1><p>Software engineer building AI tools that help investigators and analysts move faster.</p>
+    <div class="links"><a href="https://github.com/NeelMawakar" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>NeelMawakar</a><a href="mailto:mawalkarneel@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>mawalkarneel@gmail.com</a></div></div>
   <div class="acts"><button class="btn ghost" id="snd" aria-pressed="true">Sound on</button><a class="btn" id="resume" href="resume.pdf" download="Neel-Mawalkar-Resume.pdf">Resume ↓</a></div>
 </header>
-<main class="stage"><svg id="scene" viewBox="-520 -410 1040 760" role="img" aria-label="An isometric microcontroller board. Plug in the cable to bring the site online."></svg></main>
+<main class="stage"><svg id="scene" viewBox="-520 -410 1040 760" role="img" aria-label="An isometric microcontroller board surrounded by objects that open each section."></svg></main>
 <nav class="sr" aria-label="Sections"><button data-open="experience">Experience</button><button data-open="projects">Projects</button><button data-open="skills">Skills</button><button data-open="about">About</button><button data-open="contact">Contact</button></nav>
 <svg class="wires" id="wires" aria-hidden="true">
   <path id="wSh" stroke="#c8473a" stroke-opacity=".5"/><path id="wMain" stroke="#2c3187"/><path id="wHi" stroke="#6f76d8"/><path id="wPulse" stroke="#9ff0c9" stroke-dasharray="10 46" opacity="0"/>
@@ -229,13 +256,14 @@ td:first-child{font-weight:800}
     <rect x="-11" y="-29" width="22" height="22" rx="3" fill="#e9e6f2"/><rect x="-11" y="-29" width="7" height="22" rx="3" fill="#fff"/><rect x="-6" y="-21" width="12" height="4" rx="1" fill="#b3adc6"/></g>
 </svg>
 <footer class="foot">
-  <div class="hint">Pull the cable down and plug it into the board <button class="btn" id="skip">Plug it in for me</button></div>
-  <div class="tip2" aria-hidden="true">Click anything that popped up</div>
+  <div class="hint">Unplugged. Plug the cable back in to bring everything back <button class="btn" id="skip">Plug it in for me</button></div>
+  <div class="tip2" aria-hidden="true">Click any object to open it</div>
 </footer>
 <section class="portal" id="portal" aria-hidden="true" aria-modal="true" role="dialog">
   <div class="pbar"><button class="back" id="back">← Back to the board</button></div>
   <div class="pin"><div class="pwrap" id="pwrap"></div></div>
 </section>
+<dialog class="zoom" id="zoom" aria-label="Enlarged screenshot. Press Escape or click to close."><img alt=""></dialog>
 <div class="toast" role="status"></div>
 <script>
 {
@@ -326,7 +354,7 @@ b += `<ellipse class="ring" cx="${rx0}" cy="${ry0}" rx="26" ry="26"/>`;
 const plugSVG = `<g id="splug">${box(4.45, -1.4, Z + .12, .45, .8, .36, METAL)}${box(4.9, -1.52, Z + .04, 1.1, 1.04, .52, NAVY)}${Lf(5.0, Z + .3, .8, .07, -.479, '#6f76d8')}${box(5.95, -1.2, Z + .14, .35, .4, .32, ['#2c3187', '#22266e', '#1c2060'])}</g>`;
 
 /* ================= section objects ================= */
-function tag(x, y, z, label) { const [tx, ty] = P(x, y, z), w = label.length * 9.5 + 34; return `<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)})"><g class="tag bob" style="animation-delay:${(-Math.random() * 4).toFixed(2)}s"><rect x="${-w / 2}" y="-19" width="${w}" height="38" rx="19"/><text text-anchor="middle" y="6">${label}</text></g></g>`; }
+function tag(x, y, z, label) { const [tx, ty] = P(x, y, z), w = label.length * 9.5 + 34; return `<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${innerWidth <= 760 ? 1.65 : 1})"><g class="tag bob" style="animation-delay:${(-Math.random() * 4).toFixed(2)}s"><rect x="${-w / 2}" y="-19" width="${w}" height="38" rx="19"/><text text-anchor="middle" y="6">${label}</text></g></g>`; }
 const objWrap = (id, d, sh, shape, tg) => `<g class="obj" data-page="${id}" tabindex="0" role="button" aria-label="Open ${id}" style="--d:${d}">${sh}<g class="rise"><g class="lift">${shape}</g>${tg}</g></g>`;
 
 let bld = box(-7.7, -1.7, 0, 2.4, 2.4, 2.8, CREAM) + box(-7.85, -1.85, 2.8, 2.7, 2.7, .3, NAVY) + box(-7.2, -1.2, 3.1, .6, .6, .35, METAL) + box(-6.3, -1.0, 3.1, .25, .25, .6, DARK);
@@ -401,7 +429,7 @@ const sfx = {
   open: () => { swoosh(.04); tone(440, .25, 'sine', .03, .05, 880); }, thunk: () => { tone(120, .18, 'sine', .12, 0, 60); swoosh(.03); }
 };
 
-/* ================= content (from the resume; no graduation year, no Columbus State) ================= */
+/* ================= content ================= */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const FLOORS = [
   { n: 3, co: 'Flash AI', role: 'Software Engineer I', when: '2026 – now', tags: ['DynamoDB', 'RAG', 'ML', 'CJIS'], items: [
@@ -417,77 +445,65 @@ const FLOORS = [
     'Built an outreach strategy for 300+ small and medium businesses around Columbus.',
     'Kept a 500-company prospect list organized for follow-ups.'] }
 ];
-const FILES = [
-  { name: 'README.md', lang: 'Markdown', c: '#ffd23f', code: `# projects/
-Things I built outside of work,
-because the problem wouldn't leave me alone.
-
-## How to read this
-Each file is one project, written as a tiny program.
-The comments are the facts. The code is the vibe.
-
-→ pick a file on the left` },
-  { name: 'code_reviewer.py', lang: 'Python', c: '#86c9ff', code: `# AI code reviewer · Collaborative Software & Development Club
-# Trained on 700+ past pull requests to catch pattern violations.
-
-class CodeReviewer:
-    training_data = "700+ past PRs"
-    pilot_team = 4
-
-    def review(self, pull_request):
-        # In the pilot it flagged issues in 8 of 10 test PRs
-        # that a standard linter missed.
-        return self.model.find_pattern_violations(pull_request)
-
-# Status: findings presented to the club.` },
-  { name: 'doc-bot.yml', lang: 'YAML', c: '#ff7d9c', code: `# Doc-Bot · documentation that writes itself
-# Built with GitHub Actions + the Confluence and Claude APIs.
-
-name: doc-bot
-on: [push]
-jobs:
-  document:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Read the code, write the docs
-        run: doc-bot --publish confluence
-
-# Used by ~30 robotics team members across their repos,
-# and it helps new members get up to speed.` },
-  { name: 'sports_predictor.ts', lang: 'TypeScript', c: '#9ff0c9', code: `// Sports prediction platform · TensorFlow + Node.js
-const leagues = 5;
-const matchRecordsScraped = 25_000; // via my own scraping pipeline
-
-export async function predict(game: Game): Promise<Outcome> {
-  const features = await stats.for(game.home, game.away);
-  return model.predict(features); // 75% accuracy on game outcomes
-}
-
-// Used by Investment Club members for market analysis.` },
-  { name: 'robot_tour.cpp', lang: 'C++', c: '#958ff4', code: `// Robot Tour · Science Olympiad (Build Coordinator)
-// Taught myself Raspberry Pi from online resources.
-
-void loop() {
-  while (!atTarget()) {
-    followPath();
-    correctDrift();
-  }
-  celebrate(); // placed 11th at state
-}
-
-// Also researched and built devices for Codebusters and Wind Power.` }
+const bars = (title, max, rows, note) => ({ chart: `<div class="ch"><h4>${title}</h4>${rows.map(([l, v, t]) => `<div class="br"><span>${l}</span><span class="tk"><i style="width:${(v / max * 68).toFixed(1)}%"></i><em>${t}</em></span></div>`).join('')}</div>`, cap: note });
+const PROJECTS = [
+  { id: 'sports', name: 'Sports Predictor', kind: 'Machine learning, full stack', repo: 'sports-predictor',
+    lede: 'Predicts game outcomes in the NBA, NFL, MLB, NHL and Premier League, and shows how good those predictions really are.',
+    stats: [['148,000', 'completed games in the dataset'], ['5', 'leagues, one neural network each'], ['67.2%', 'accuracy on 3,081 unseen NBA games (home-win baseline: 54.5%)']],
+    figs: [{ img: 'sports-performance', alt: 'NBA model performance: neural network 67.2% accuracy, Elo alone 66.1%, home baseline 54.5%', cap: 'The app’s own report card, comparing the model with two simple baselines. Running on real data, December 23, 2026.' }, [{ img: 'sports-games', alt: 'Upcoming NBA games with win probabilities beside recent results marked right or wrong', cap: 'Upcoming predictions next to past picks, right and wrong.' }, { img: 'sports-season', alt: 'NBA season simulation with expected wins and chances of finishing in the top 8', cap: 'The rest of the season, simulated thousands of times.' }]],
+    does: ['A Python pipeline downloads, cleans and stores results from open datasets.', 'TensorFlow models train on what was known before each game: Elo ratings, recent form and rest.', 'A Node.js API serves games, ratings and model performance to a React app.', 'Every result sits beside two baselines, including the leagues where a simple Elo rating does better.'],
+    stack: ['Python', 'TensorFlow', 'TypeScript', 'Node.js', 'React', 'SQLite', 'Docker'] },
+  { id: 'docbot', name: 'Doc-Bot', kind: 'Developer tool, AI', repo: 'docbot',
+    lede: 'A GitHub Action that keeps code documentation up to date. On every push, it writes a page for each changed module and publishes it to Confluence.',
+    stats: [['~30', 'robotics team members supported'], ['1 push', 'is all it takes to update the docs']],
+    figs: [{ img: 'docbot-pages', alt: 'Doc-Bot dashboard showing a generated overview page with architecture steps and a module map', cap: 'Generated pages in the dashboard, shown with sample data.' }, { img: 'docbot-runs', h: 662, alt: 'Doc-Bot dashboard listing runs with status, tokens, cost and duration', cap: 'Run history with token use, cost and errors, shown with sample data.' }],
+    does: ['Hashes every module and skips the ones whose code hasn’t changed, so unchanged code costs nothing.', 'Uses the Claude API to write each page, then an overview with a module map.', 'Builds the module dependency table from the code itself, not from the model.', 'Can preview which pages a pull request would change before anything is published.'],
+    stack: ['Python', 'GitHub Actions', 'Claude API', 'Confluence API', 'JavaScript'] },
+  { id: 'quorumkv', name: 'quorumkv', kind: 'Distributed systems', repo: 'quorumkv',
+    lede: 'A distributed key-value database in Go that stays correct while its servers crash, stall and lose contact with each other.',
+    stats: [['1,000 / 1,000', 'fault-injected runs stayed correct'], ['4', 'planted bugs, all caught by the checker']],
+    figs: [bars('Simulated runs the checker flagged as wrong, out of 1,000', 1000, [['Correct cluster, with faults', 0, '0'], ['Bug: reads skip the log', 969, '969'], ['Bug: retries run twice', 429, '429'], ['Bug: write confirmed too early', 112, '112'], ['Bug: log not saved to disk first', 34, '34']], 'Each bug was added on purpose to prove the checker can find it. Results from the repo, measured December 22, 2026.')],
+    does: ['Implements the Raft consensus algorithm from scratch: elections, replication, snapshots and membership changes.', 'Runs whole clusters in a simulator where one seed decides every crash, delay and partition, so any failure can be replayed exactly.', 'Recovers from torn writes with a checksummed write-ahead log.', 'Includes a browser viewer that replays a run as a timeline. Benchmarks are the next step.'],
+    stack: ['Go', 'Raft', 'TCP', 'JavaScript'] },
+  { id: 'emberlm', name: 'emberlm', kind: 'AI systems, C++', repo: 'emberlm',
+    lede: 'A language model inference engine written from scratch in C++20. It runs transformer models on an ordinary CPU, with no machine learning framework underneath.',
+    stats: [['16.4×', 'faster per token with the KV cache (64-token prompt)'], ['0.35×', 'the memory with 8-bit weights']],
+    figs: [bars('Speedup from each technique', 16.4, [['KV cache, 64-token prompt', 16.4, '16.4×'], ['KV cache, 16-token prompt', 10.3, '10.3×'], ['AVX2 matrix multiply', 5.33, '5.3×'], ['4 threads, decoding', 3.58, '3.6×']], 'Each compared with the same work without it. Medians of 7 rounds on a 4-vCPU cloud machine, from the repo’s benchmark report.')],
+    does: ['Implements the tokenizer, attention, KV cache and sampling, with hand-written AVX2 kernels.', 'Supports 8-bit and 4-bit weights, speculative decoding and continuous batching.', 'Streams tokens from an HTTP server that handles several requests at once.', 'Reports what didn’t help, too: speculative decoding and 4-bit weights were slower on this machine.'],
+    stack: ['C++20', 'AVX2', 'CMake', 'Catch2', 'PyTorch (reference)'] },
+  { id: 'vecdex', name: 'vecdex', kind: 'Search infrastructure, C++', repo: 'vecdex',
+    lede: 'A vector search engine in C++20 with Python bindings: the kind of index behind semantic search and recommendations.',
+    stats: [['98.8%', 'of true nearest neighbors found'], ['12,044', 'queries per second at that setting, on one thread']],
+    figs: [bars('Share of true top-10 neighbors found, by search effort', 1, [['Effort 10 (52,778 queries/s)', .6479, '64.8%'], ['Effort 20 (33,239 queries/s)', .817, '81.7%'], ['Effort 40 (19,519 queries/s)', .936, '93.6%'], ['Effort 80 (12,044 queries/s)', .9875, '98.8%'], ['Effort 160 (7,163 queries/s)', .9986, '99.9%']], '50,000 clustered vectors with 64 dimensions, one query thread. The established library hnswlib reaches similar accuracy and is faster; the repo has the full comparison.')],
+    does: ['Implements the HNSW graph index from the original paper, plus an exact index to measure it against.', 'Picks AVX2 or scalar distance code at run time.', 'Saves to a versioned, checksummed file that opens by memory mapping.', 'Supports deletes, filtered search and concurrent queries, tested with thread and address sanitizers.'],
+    stack: ['C++20', 'Python', 'NumPy', 'nanobind', 'CMake'] },
+  { id: 'promptcheck', name: 'promptcheck', kind: 'Developer tool, AI', repo: 'promptcheck',
+    lede: 'Regression tests for LLM prompts. Change a prompt and it shows which cases got better, which got worse, and whether the difference is more than noise.',
+    stats: [['5', 'ways to grade an answer, from exact match to an LLM judge'], ['95%', 'confidence interval on every comparison']],
+    figs: [{ img: 'promptcheck', alt: 'promptcheck report: 7 improved, 1 regressed, 12 unchanged, with a diff of the regressed case', cap: 'The HTML report for the example in the repo: 20 support tickets, two prompt versions, and a scripted stand-in for the model.' }],
+    does: ['Test cases live in simple YAML files next to the prompt.', 'Runs cases in parallel and caches answers, so the same request is never paid for twice.', 'Pairs results case by case and reports a bootstrap confidence interval.', 'Can fail a pull request when quality drops too far. Support for live model providers is still to come.'],
+    stack: ['Python', 'asyncio', 'SQLite', 'GitHub Actions'] },
+  { id: 'partly', name: 'Partly', kind: 'Team project, web app', repo: 'Partly',
+    lede: 'An apartment-hunting assistant for students. It gathers listings, scores them against your budget and commute, and keeps landlord messages and viewings in one place.',
+    stats: [['3', 'listing sources around Ohio State'], ['~1,000', 'listings in the largest source']],
+    figs: [{ img: 'partly', alt: 'Partly listings ranked by match score with rent, commute and move-in date', cap: 'Ranked listings, shown with made-up sample data.' }, [{ img: 'partly-outreach', h: 662, alt: 'Partly landlord message threads', cap: 'Landlord messages (sample data).' }, { img: 'partly-viewings', h: 662, alt: 'Partly calendar of apartment viewings', cap: 'Viewing calendar (sample data).' }]],
+    does: ['Collects off-campus listings with crawlers that follow each site’s robots.txt and rate limits.', 'Recognizes the same apartment across different sources.', 'Tracks price history and estimates walking, biking and driving times.', 'Lets you weight price, commute, reviews and move-in date to re-rank results.'],
+    stack: ['Python', 'SQLite', 'REST API', 'JavaScript'] },
+  { id: 'reviewer', name: 'AI Code Reviewer', kind: 'Club project, in progress',
+    lede: 'A code-review tool for the Collaborative Software & Development Club that learns from past pull requests to catch pattern violations.',
+    stats: [['700+', 'past pull requests used for training'], ['8 of 10', 'test PRs had issues a standard linter missed']],
+    figs: [], does: ['Trains an LLM on the team’s own review history.', 'Piloted with 4 team members.', 'Findings presented to the club.'], stack: ['LLM training', 'Code review'] }
 ];
 const SKILLS = [
-  ['Python', 'languages', 'AI OWL pipelines'], ['TypeScript', 'languages', 'Sports predictor'], ['JavaScript', 'languages', ''], ['SQL', 'languages', 'Primalytics'], ['C++', 'languages', ''], ['C#', 'languages', ''],
-  ['RAG workflows', 'ai_data', 'Flash PD'], ['LLM training', 'ai_data', 'AI code reviewer'], ['TensorFlow', 'ai_data', 'Sports predictor'], ['Claude API', 'ai_data', 'Doc-Bot'], ['BigQuery', 'ai_data', 'AI OWL sales chatbot'], ['Airbyte', 'ai_data', ''],
-  ['Node.js', 'backend', 'Sports predictor'], ['DynamoDB', 'backend', 'Flash PD'], ['PostgreSQL', 'backend', 'Primalytics'], ['AWS', 'backend', ''], ['Docker', 'backend', ''],
-  ['React', 'frontend_tools', ''], ['Figma', 'frontend_tools', 'Primalytics'], ['GitHub Actions', 'frontend_tools', 'Doc-Bot'], ['Git', 'frontend_tools', ''], ['Cursor', 'frontend_tools', ''], ['Excel', 'frontend_tools', '']
+  ['Python', 'languages', 'AI OWL pipelines'], ['TypeScript', 'languages', 'Sports Predictor'], ['JavaScript', 'languages', 'Doc-Bot, Partly'], ['SQL', 'languages', 'Primalytics'], ['C++', 'languages', 'emberlm, vecdex'], ['C#', 'languages', ''],
+  ['RAG workflows', 'ai_data', 'Flash PD'], ['LLM training', 'ai_data', 'AI code reviewer'], ['TensorFlow', 'ai_data', 'Sports Predictor'], ['Claude API', 'ai_data', 'Doc-Bot'], ['BigQuery', 'ai_data', 'AI OWL sales chatbot'], ['Airbyte', 'ai_data', ''],
+  ['Node.js', 'backend', 'Sports Predictor'], ['DynamoDB', 'backend', 'Flash PD'], ['PostgreSQL', 'backend', 'Primalytics'], ['AWS', 'backend', ''], ['Docker', 'backend', 'Sports Predictor'],
+  ['React', 'frontend_tools', 'Sports Predictor'], ['Figma', 'frontend_tools', 'Primalytics'], ['GitHub Actions', 'frontend_tools', 'Doc-Bot, promptcheck'], ['Git', 'frontend_tools', ''], ['Cursor', 'frontend_tools', ''], ['Excel', 'frontend_tools', '']
 ];
 const CATS = { all: ['All', '#2c3187'], languages: ['Languages', '#3b82dd'], ai_data: ['AI & data', '#5c55c6'], backend: ['Backend & cloud', '#2f9b91'], frontend_tools: ['Frontend & tools', '#d2406a'] };
 const SPREADS = [
   [`<p class="hand">Hi, I’m Neel.</p><p class="big">I build AI software for people doing serious work.</p><p>Investigators sorting through evidence. Teams buried in data. I like the moment software makes a hard job feel lighter.</p>`,
-   `<h3>The short version</h3><ul><li>Software engineer at Flash AI</li><li>Computer Science &amp; Engineering at Ohio State</li><li>Specializing in artificial intelligence</li><li>Minor in philosophy</li><li>Based in Columbus, Ohio</li></ul><p class="note" style="font-size:13px;color:var(--soft);margin-top:14px">Draft copy. Rewrite it in your own voice.</p>`],
+   `<h3>The short version</h3><ul><li>Software engineer at Flash AI</li><li>Computer Science &amp; Engineering at Ohio State</li><li>Specializing in artificial intelligence</li><li>Minor in philosophy</li><li>Based in Columbus, Ohio</li></ul>`],
   [`<h3>What I study</h3><p>Computer Science &amp; Engineering at The Ohio State University, with an AI specialization.</p><p><b>Coursework so far:</b> Software I, Intro to Programming, Calculus I &amp; II, Fundamentals of Engineering I &amp; II.</p>`,
    `<h3>Why philosophy?</h3><p class="big" style="font-size:clamp(18px,2vw,26px)">Because “does it work?” is only half the question.</p><p>The other half is what these systems are actually doing, and whether we should trust them. The minor keeps me honest about that.</p>`],
   [`<h3>Outside of work</h3><div class="facts"><div class="fact"><b>12</b><span>years of karate</span></div><div class="fact"><b>6th</b><span>nationally in division</span></div><div class="fact"><b>2×</b><span>national qualifier</span></div></div><p>Black belt with the U.S. National Karate Federation. I’ve also helped teach 30 students.</p>`,
@@ -499,7 +515,7 @@ const SECTIONS = {
   experience: { bg: '#2c3187', title: 'Experience', sub: 'Take the elevator. Each floor is a place I’ve worked, newest at the top.',
     html: () => `<div class="elev"><div class="panel"><div class="disp"><span id="flr">3</span><i class="arw" id="arw"></i><small>FLOOR</small></div>
       <div class="fbs">${FLOORS.map(f => `<button class="fb" data-f="${f.n}"><span class="num">${f.n}</span><span><b>${f.co}</b><span class="r">${f.role}</span></span></button>`).join('')}</div>
-      <p class="plate">Career elevator · capacity: one engineer</p></div>
+      <p class="plate">Choose a floor</p></div>
       <div class="shaft closed" id="shaft"><div class="door l"></div><div class="door r"></div><div class="room" id="room"></div></div></div>`,
     init(root) {
       let cur = 3, busy = false;
@@ -517,33 +533,21 @@ const SECTIONS = {
         }, 520);
       });
     } },
-  projects: { bg: '#5c55c6', title: 'Projects', sub: 'Side projects, written as tiny programs. The comments are the facts.',
-    html: () => `<div class="ed"><div class="tbar"><span class="dots"><i></i><i></i><i></i></span><span>~/neel/projects</span></div>
-      <div class="edm"><div class="ex"><p>EXPLORER</p><p style="color:#c9cbf5">▾ projects</p>${FILES.map((f, i) => `<button class="fi" data-i="${i}"><i style="background:${f.c}"></i>${f.name}</button>`).join('')}</div>
-      <div class="pane"><div class="tabs">${FILES.map((f, i) => `<button class="tab" data-i="${i}">${f.name}</button>`).join('')}</div><div class="code" id="code" tabindex="0"></div></div></div>
-      <div class="sbar"><span id="sbl">README.md</span><span id="sbr">Markdown · UTF-8 · snippets are illustrative</span></div></div>`,
+  projects: { bg: '#5c55c6', wide: true, title: 'Projects', sub: 'What each one does, how it works, and what it measured. Code is on GitHub.',
+    html: () => `<div class="pj"><div class="pjl" role="group" aria-label="Choose a project">${PROJECTS.map((p, i) => `<button class="pjb" data-i="${i}"><b>${p.name}</b><span>${p.kind}</span></button>`).join('')}</div><article class="pjv" id="pjv" tabindex="-1"></article></div>`,
     init(root) {
-      const code = root.querySelector('#code'); let timers = [];
-      const TOK = /(#.*$|\/\/.*$)|("[^"]*"|'[^']*')|\b(\d[\d_]*)\b|\b(def|class|return|self|const|export|async|function|await|void|while|if|for|import|from|name|on|jobs|steps|uses|run|runs-on|Promise)\b/g;
-      const hl = (line, md) => {
-        if (md) return /^#/.test(line) ? `<b class="hd">${esc(line)}</b>` : esc(line).replace(/(→.*)/, '<b class="st">$1</b>');
-        let out = '', last = 0, m; TOK.lastIndex = 0;
-        while ((m = TOK.exec(line))) { out += esc(line.slice(last, m.index)); const cls = m[1] ? 'cm' : m[2] ? 'st' : m[3] ? 'nu' : 'kw'; out += `<b class="${cls}">${esc(m[0])}</b>`; last = TOK.lastIndex; if (m[0] === '') TOK.lastIndex++; }
-        return out + esc(line.slice(last));
+      const v = root.querySelector('#pjv'), btns = [...root.querySelectorAll('.pjb')];
+      const fig = f => Array.isArray(f) ? `<div class="pair">${f.map(fig).join('')}</div>` : `<figure>${f.chart || `<button class="shot" data-src="img/${f.img}.webp" aria-label="Enlarge: ${f.alt}"><img src="img/${f.img}.webp" alt="${f.alt}" width="${f.w || 1500}" height="${f.h || 937}"></button>`}<figcaption>${f.cap}</figcaption></figure>`;
+      const show = (i, user) => {
+        const p = PROJECTS[i]; btns.forEach((b, n) => { b.classList.toggle('on', n === i); b.setAttribute('aria-pressed', n === i); });
+        v.innerHTML = `<div class="pjh"><div class="pjt"><h3>${p.name}</h3>${p.repo ? `<a class="btn" href="https://github.com/NeelMawakar/${p.repo}" target="_blank" rel="noopener">View code on GitHub ↗</a>` : ''}</div><p class="lede">${p.lede}</p>
+          <div class="stats">${p.stats.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>
+          ${p.figs.length ? `<div class="shots">${p.figs.map(fig).join('')}</div>` : ''}
+          <div class="pjd"><div><h4>How it works</h4><ul>${p.does.map(d => `<li>${d}</li>`).join('')}</ul></div><div><h4>Built with</h4><div class="stk">${p.stack.map(t => `<span>${t}</span>`).join('')}</div></div></div>`;
+        if (user) { sfx.tick(); btns[i].scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (v.getBoundingClientRect().top < 0) v.scrollIntoView(); }
       };
-      const show = i => {
-        timers.forEach(clearTimeout); timers = []; const f = FILES[i], md = f.lang === 'Markdown';
-        root.querySelectorAll('.fi,.tab').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
-        root.querySelector(`.tab[data-i="${i}"]`).scrollIntoView({ block: 'nearest', inline: 'nearest' });
-        root.querySelector('#sbl').textContent = f.name; root.querySelector('#sbr').textContent = `${f.lang} · UTF-8 · snippets are illustrative`;
-        code.innerHTML = ''; const lines = f.code.split('\n');
-        lines.forEach((l, n) => timers.push(setTimeout(() => {
-          const caret = code.querySelector('.caret'); if (caret) caret.remove();
-          code.insertAdjacentHTML('beforeend', `<div class="ln"><span>${n + 1}</span><span>${hl(l, md) || ' '}${n === lines.length - 1 ? '<i class="caret"></i>' : ''}</span></div>`);
-          if (n % 2 === 0) sfx.tick();
-        }, 120 + n * 55)));
-      };
-      root.querySelectorAll('.fi,.tab').forEach(b => b.onclick = () => show(+b.dataset.i));
+      btns.forEach((b, i) => b.onclick = () => show(i, true));
+      v.onclick = e => { const b = e.target.closest('.shot'); if (!b) return; const z = $('#zoom'); z.querySelector('img').src = b.dataset.src; z.querySelector('img').alt = b.querySelector('img').alt; z.showModal(); };
       show(0);
     } },
   skills: { bg: '#3b82dd', title: 'Skills', sub: 'Query the database. Pick a category, or filter by name.',
@@ -594,8 +598,8 @@ const SECTIONS = {
     html: () => `<div class="pcw"><div class="pc"><div class="l"><span class="hand">Hi Neel,</span><textarea id="msg" placeholder="Write me something…" aria-label="Your message"></textarea><input id="from" placeholder="From: your name" aria-label="Your name" autocomplete="name"></div>
       <div class="r"><div class="rtop"><p class="pcl"><b>POST CARD</b>greetings from the board</p><div class="stamp"><svg viewBox="0 0 80 94"><rect width="80" height="94" fill="#86c9ff"/><polygon points="40,30 72,48 40,66 8,48" fill="#47beb3"/><polygon points="8,48 40,66 40,72 8,54" fill="#2f9b91"/><polygon points="40,66 72,48 72,54 40,72" fill="#237d75"/><polygon points="36,44 48,51 40,56 28,49" fill="#2d2547"/><text x="40" y="20" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="12" fill="#2c3187">NM</text><text x="40" y="88" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="9" fill="#2c3187">COLUMBUS</text></svg></div></div>
       <svg class="pm" id="pm" viewBox="0 0 150 150"><defs><path id="pmc" d="M75 20a55 55 0 1 1 0 110a55 55 0 1 1 0-110"/></defs><circle cx="75" cy="75" r="62" fill="none" stroke="#2c3187" stroke-width="4"/><circle cx="75" cy="75" r="40" fill="none" stroke="#2c3187" stroke-width="2"/><text font-family="Fredoka" font-weight="700" font-size="15" fill="#2c3187" letter-spacing="2"><textPath href="#pmc">COLUMBUS · OHIO · NEEL MAIL ·</textPath></text><text x="75" y="80" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#2c3187">STAMPED</text></svg>
-      <div class="addr hand"><div>Neel Mawalkar</div><div style="font-size:.8em;word-break:break-all">mawalkarneel@gmail.com</div><div style="font-size:.8em">Columbus, Ohio</div></div></div></div>
-      <div class="pcact"><button class="btn" id="send">Send with my email app</button><button class="btn alt" id="cp">Copy email address</button></div><p class="status" id="st" role="status"></p></div>`,
+      <div class="addr hand"><div>Neel Mawalkar</div><div style="font-size:.8em;word-break:break-all">mawalkarneel@gmail.com</div><div style="font-size:.8em">github.com/NeelMawakar</div><div style="font-size:.8em">Columbus, Ohio</div></div></div></div>
+      <div class="pcact"><button class="btn" id="send">Send with my email app</button><button class="btn alt" id="cp">Copy email address</button><a class="btn alt" href="https://github.com/NeelMawakar" target="_blank" rel="noopener">GitHub profile ↗</a></div><p class="status" id="st" role="status"></p></div>`,
     init(root) {
       const st = root.querySelector('#st');
       root.querySelector('#send').onclick = () => {
@@ -616,6 +620,7 @@ let toastT; const toast = m => { const t = $('.toast'); t.textContent = m; t.cla
 function openSection(id, ox, oy) {
   const s = SECTIONS[id]; if (!s) return; current = id; lastFocus = document.activeElement;
   portal.style.setProperty('--pbg', s.bg); portal.style.setProperty('--pfg', s.fg || '#fff');
+  pwrap.classList.toggle('wide', !!s.wide);
   portal.style.setProperty('--ox', (ox ?? innerWidth / 2) + 'px'); portal.style.setProperty('--oy', (oy ?? innerHeight / 2) + 'px');
   pwrap.innerHTML = `<h2 class="ptitle">${s.title}</h2><p class="psub">${s.sub}</p>${s.html()}`;
   portal.scrollTop = 0; portal.classList.add('open'); portal.setAttribute('aria-hidden', 'false'); sfx.open();
@@ -628,6 +633,7 @@ function closeSection() {
   setTimeout(() => { if (!current) pwrap.innerHTML = ''; }, 600); if (lastFocus) lastFocus.focus({ preventScroll: true });
 }
 $('#back').onclick = closeSection;
+$('#zoom').onclick = e => e.currentTarget.close();
 scene.querySelectorAll('.obj').forEach(o => {
   const go = () => { const r = o.querySelector('.lift').getBoundingClientRect(); openSection(o.dataset.page, r.left + r.width / 2, r.top + r.height / 2); };
   o.addEventListener('click', go); o.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
@@ -641,11 +647,12 @@ $('#snd').onclick = e => { muted = !muted; e.target.textContent = muted ? 'Sound
 /* ================= power on / off ================= */
 let live = false, typeT = [];
 function typeInto(el, s, d0) { el.textContent = ''; [...s].forEach((ch, i) => typeT.push(setTimeout(() => el.textContent += ch, d0 + i * 55))); }
-function powerOn() {
-  if (live) return; live = true; mode = 'plug'; body.classList.add('plugged'); sfx.click();
-  setTimeout(() => { body.classList.add('live'); sfx.boot(); [0, 1, 2, 3, 4].forEach(i => sfx.pop(.95 + i * .16)); }, 220);
+// auto: the first boot on page load. It stays silent, because browsers block sound before a click.
+function powerOn(auto) {
+  if (live) return; live = true; mode = 'plug'; body.classList.add('plugged'); if (!auto) sfx.click();
+  setTimeout(() => { body.classList.add('live'); if (!auto) { sfx.boot(); [0, 1, 2, 3, 4].forEach(i => sfx.pop(.95 + i * .16)); } }, auto ? 60 : 220);
   typeInto(o1, 'hi, i’m neel', 700); typeInto(o2, '> online_', 1500);
-  const h = location.hash.slice(1); if (SECTIONS[h]) setTimeout(() => openSection(h), 1900);
+  const h = location.hash.slice(1); if (SECTIONS[h]) setTimeout(() => openSection(h), auto ? 300 : 1900);
 }
 function powerOff() { live = false; typeT.forEach(clearTimeout); typeT = []; body.classList.remove('plugged', 'live'); closeSection(); sfx.out(); }
 
@@ -686,11 +693,13 @@ function frame(t) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+powerOn(true);
 
 /* ================= keys + one quiet extra ================= */
-console.log('%cHi, fellow developer.%c\nThis site boots from a single USB cable. One hidden extra: the Konami code.', 'font:700 16px Fredoka,sans-serif;color:#2c3187', 'font:14px Nunito,sans-serif');
+console.log('%cHi, fellow developer.%c\nCode: github.com/NeelMawakar. One hidden extra: the Konami code.', 'font:700 16px Fredoka,sans-serif;color:#2c3187', 'font:14px Nunito,sans-serif');
 const KON = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a']; let ks = [];
 addEventListener('keydown', e => {
+  if ($('#zoom').open) return;
   if (e.key === 'Escape') closeSection();
   if (current && pwrap._key) pwrap._key(e);
   if (e.target.closest && e.target.closest('input,textarea')) return;
