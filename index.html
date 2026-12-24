@@ -157,26 +157,14 @@ figcaption{font-size:14px;color:#54588a;margin-top:9px}
 .zoom[open]{display:grid;place-items:center}.zoom::backdrop{background:rgb(20 22 58/.9)}
 .zoom img{max-width:96vw;max-height:92dvh;border-radius:10px}
 
-/* skills: query console */
-.caret{display:inline-block;width:8px;height:1.1em;background:#9ff0c9;vertical-align:-3px;animation:blink 1s steps(1) infinite}
-.db{background:var(--cream);color:var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -25px rgb(0 0 0/.55)}
-.dbh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 20px;background:#1b1d4a;color:#c9cbf5;font:13px var(--mono)}
-.dbh b{color:#9ff0c9;font-weight:600}
-.qwrap{padding:18px 20px 6px}
-.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.cat{border:0;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:800;background:#fff;box-shadow:inset 0 0 0 2px var(--line);cursor:pointer;color:var(--ink)}
-.cat.on{background:#3b82dd;color:#fff;box-shadow:none}
-.q{background:#1b1d4a;color:#e6e7ff;border-radius:14px;padding:14px 16px;font:14px/1.6 var(--mono);min-height:52px;overflow-x:auto;white-space:pre-wrap}
-.q .kw{color:#ff8fb1}.q .st{color:#9ff0c9}
-.filter{margin-top:10px;width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font:16px var(--mono);background:#fff;color:var(--ink)}
-.tbl{padding:8px 20px 4px;overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font:600 12px var(--mono);color:var(--soft);padding:10px 8px;border-bottom:2px solid var(--line)}
-td{padding:10px 8px;border-bottom:1px solid var(--line)}
-tbody tr{animation:rowin .35s both}@keyframes rowin{from{opacity:0;transform:translateY(8px)}}
-td:first-child{font-weight:800}
-.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
-.meta{padding:10px 20px 18px;font:13px var(--mono);color:var(--soft)}
+/* skills: four plain groups */
+.sk{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.skc{background:var(--cream);color:var(--ink);border-radius:20px;padding:24px 28px 16px;box-shadow:0 24px 44px -26px rgb(0 0 0/.55)}
+.skc h3{font-size:24px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.skc dl{margin:0}
+.skc dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-top:1px solid var(--line)}
+.skc dt{font-weight:800;font-size:17px}
+.skc dd{margin:0;font-size:15px;color:#54588a;text-align:right}
 
 /* about: book */
 .book{position:relative;width:min(100%,calc((100dvh - 330px)*1.75),980px);margin:10px auto 0;aspect-ratio:1.75;perspective:2600px}
@@ -231,6 +219,7 @@ td:first-child{font-weight:800}
   .acts{flex:none;flex-direction:column-reverse;align-items:flex-end}
   #scene{width:126vw;margin-top:70px;justify-self:start;margin-left:-13vw}
   .book{display:flex;flex-direction:column}.book>.pg.r{order:9}
+  .sk{grid-template-columns:minmax(0,1fr)}.skc{padding:20px 20px 12px}
   .elev{grid-template-columns:1fr;gap:20px}.panel .fbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.fb{flex-direction:column;text-align:center;gap:6px}.fb span.r{display:none}.plate{display:none}
   .pj{grid-template-columns:minmax(0,1fr);gap:14px}.pjl{position:static;display:flex;overflow-x:auto;scrollbar-width:thin}.pjb{flex:none}.pjb span{display:none}.pair,.pjd{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:minmax(0,1fr)}
   .book{aspect-ratio:auto;perspective:none}.book::before,.book::after,.turn{display:none}
@@ -447,18 +436,12 @@ const FLOORS = [
 ];
 const bars = (title, max, rows, note) => ({ chart: `<div class="ch"><h4>${title}</h4>${rows.map(([l, v, t]) => `<div class="br"><span>${l}</span><span class="tk"><i style="width:${(v / max * 68).toFixed(1)}%"></i><em>${t}</em></span></div>`).join('')}</div>`, cap: note });
 const PROJECTS = [
-  { id: 'sports', name: 'Sports Predictor', kind: 'Machine learning, full stack', repo: 'sports-predictor',
-    lede: 'Predicts game outcomes in the NBA, NFL, MLB, NHL and Premier League, and shows how good those predictions really are.',
-    stats: [['148,000', 'completed games in the dataset'], ['5', 'leagues, one neural network each'], ['67.2%', 'accuracy on 3,081 unseen NBA games (home-win baseline: 54.5%)']],
-    figs: [{ img: 'sports-performance', alt: 'NBA model performance: neural network 67.2% accuracy, Elo alone 66.1%, home baseline 54.5%', cap: 'The app’s own report card, comparing the model with two simple baselines. Running on real data, December 23, 2026.' }, [{ img: 'sports-games', alt: 'Upcoming NBA games with win probabilities beside recent results marked right or wrong', cap: 'Upcoming predictions next to past picks, right and wrong.' }, { img: 'sports-season', alt: 'NBA season simulation with expected wins and chances of finishing in the top 8', cap: 'The rest of the season, simulated thousands of times.' }]],
-    does: ['A Python pipeline downloads, cleans and stores results from open datasets.', 'TensorFlow models train on what was known before each game: Elo ratings, recent form and rest.', 'A Node.js API serves games, ratings and model performance to a React app.', 'Every result sits beside two baselines, including the leagues where a simple Elo rating does better.'],
-    stack: ['Python', 'TensorFlow', 'TypeScript', 'Node.js', 'React', 'SQLite', 'Docker'] },
-  { id: 'docbot', name: 'Doc-Bot', kind: 'Developer tool, AI', repo: 'docbot',
-    lede: 'A GitHub Action that keeps code documentation up to date. On every push, it writes a page for each changed module and publishes it to Confluence.',
-    stats: [['~30', 'robotics team members supported'], ['1 push', 'is all it takes to update the docs']],
-    figs: [{ img: 'docbot-pages', alt: 'Doc-Bot dashboard showing a generated overview page with architecture steps and a module map', cap: 'Generated pages in the dashboard, shown with sample data.' }, { img: 'docbot-runs', h: 662, alt: 'Doc-Bot dashboard listing runs with status, tokens, cost and duration', cap: 'Run history with token use, cost and errors, shown with sample data.' }],
-    does: ['Hashes every module and skips the ones whose code hasn’t changed, so unchanged code costs nothing.', 'Uses the Claude API to write each page, then an overview with a module map.', 'Builds the module dependency table from the code itself, not from the model.', 'Can preview which pages a pull request would change before anything is published.'],
-    stack: ['Python', 'GitHub Actions', 'Claude API', 'Confluence API', 'JavaScript'] },
+  { id: 'vecdex', name: 'vecdex', kind: 'Search infrastructure, C++', repo: 'vecdex',
+    lede: 'A vector search engine in C++20 with Python bindings: the kind of index behind semantic search and recommendations.',
+    stats: [['98.8%', 'of true nearest neighbors found'], ['12,044', 'queries per second at that setting, on one thread']],
+    figs: [bars('Share of true top-10 neighbors found, by search effort', 1, [['Effort 10 (52,778 queries/s)', .6479, '64.8%'], ['Effort 20 (33,239 queries/s)', .817, '81.7%'], ['Effort 40 (19,519 queries/s)', .936, '93.6%'], ['Effort 80 (12,044 queries/s)', .9875, '98.8%'], ['Effort 160 (7,163 queries/s)', .9986, '99.9%']], '50,000 clustered vectors with 64 dimensions, one query thread. The established library hnswlib reaches similar accuracy and is faster; the repo has the full comparison.')],
+    does: ['Implements the HNSW graph index from the original paper, plus an exact index to measure it against.', 'Picks AVX2 or scalar distance code at run time.', 'Saves to a versioned, checksummed file that opens by memory mapping.', 'Supports deletes, filtered search and concurrent queries, tested with thread and address sanitizers.'],
+    stack: ['C++20', 'Python', 'NumPy', 'nanobind', 'CMake'] },
   { id: 'quorumkv', name: 'quorumkv', kind: 'Distributed systems', repo: 'quorumkv',
     lede: 'A distributed key-value database in Go that stays correct while its servers crash, stall and lose contact with each other.',
     stats: [['1,000 / 1,000', 'fault-injected runs stayed correct'], ['4', 'planted bugs, all caught by the checker']],
@@ -471,36 +454,35 @@ const PROJECTS = [
     figs: [bars('Speedup from each technique', 16.4, [['KV cache, 64-token prompt', 16.4, '16.4×'], ['KV cache, 16-token prompt', 10.3, '10.3×'], ['AVX2 matrix multiply', 5.33, '5.3×'], ['4 threads, decoding', 3.58, '3.6×']], 'Each compared with the same work without it. Medians of 7 rounds on a 4-vCPU cloud machine, from the repo’s benchmark report.')],
     does: ['Implements the tokenizer, attention, KV cache and sampling, with hand-written AVX2 kernels.', 'Supports 8-bit and 4-bit weights, speculative decoding and continuous batching.', 'Streams tokens from an HTTP server that handles several requests at once.', 'Reports what didn’t help, too: speculative decoding and 4-bit weights were slower on this machine.'],
     stack: ['C++20', 'AVX2', 'CMake', 'Catch2', 'PyTorch (reference)'] },
-  { id: 'vecdex', name: 'vecdex', kind: 'Search infrastructure, C++', repo: 'vecdex',
-    lede: 'A vector search engine in C++20 with Python bindings: the kind of index behind semantic search and recommendations.',
-    stats: [['98.8%', 'of true nearest neighbors found'], ['12,044', 'queries per second at that setting, on one thread']],
-    figs: [bars('Share of true top-10 neighbors found, by search effort', 1, [['Effort 10 (52,778 queries/s)', .6479, '64.8%'], ['Effort 20 (33,239 queries/s)', .817, '81.7%'], ['Effort 40 (19,519 queries/s)', .936, '93.6%'], ['Effort 80 (12,044 queries/s)', .9875, '98.8%'], ['Effort 160 (7,163 queries/s)', .9986, '99.9%']], '50,000 clustered vectors with 64 dimensions, one query thread. The established library hnswlib reaches similar accuracy and is faster; the repo has the full comparison.')],
-    does: ['Implements the HNSW graph index from the original paper, plus an exact index to measure it against.', 'Picks AVX2 or scalar distance code at run time.', 'Saves to a versioned, checksummed file that opens by memory mapping.', 'Supports deletes, filtered search and concurrent queries, tested with thread and address sanitizers.'],
-    stack: ['C++20', 'Python', 'NumPy', 'nanobind', 'CMake'] },
+  { id: 'sports', name: 'Sports Predictor', kind: 'Machine learning, full stack', repo: 'sports-predictor',
+    lede: 'Predicts game outcomes in the NBA, NFL, MLB, NHL and Premier League, and shows how good those predictions really are.',
+    stats: [['148,000', 'completed games in the dataset'], ['5', 'leagues, one neural network each'], ['67.2%', 'accuracy on 3,081 unseen NBA games (home-win baseline: 54.5%)']],
+    figs: [{ img: 'sports-performance', alt: 'NBA model performance: neural network 67.2% accuracy, Elo alone 66.1%, home baseline 54.5%', cap: 'The app’s own report card, comparing the model with two simple baselines. Running on real data, December 23, 2026.' }, [{ img: 'sports-games', alt: 'Upcoming NBA games with win probabilities beside recent results marked right or wrong', cap: 'Upcoming predictions next to past picks, right and wrong.' }, { img: 'sports-season', alt: 'NBA season simulation with expected wins and chances of finishing in the top 8', cap: 'The rest of the season, simulated thousands of times.' }]],
+    does: ['A Python pipeline downloads, cleans and stores results from open datasets.', 'TensorFlow models train on what was known before each game: Elo ratings, recent form and rest.', 'A Node.js API serves games, ratings and model performance to a React app.', 'Every result sits beside two baselines, including the leagues where a simple Elo rating does better.'],
+    stack: ['Python', 'TensorFlow', 'TypeScript', 'Node.js', 'React', 'SQLite', 'Docker'] },
   { id: 'promptcheck', name: 'promptcheck', kind: 'Developer tool, AI', repo: 'promptcheck',
     lede: 'Regression tests for LLM prompts. Change a prompt and it shows which cases got better, which got worse, and whether the difference is more than noise.',
     stats: [['5', 'ways to grade an answer, from exact match to an LLM judge'], ['95%', 'confidence interval on every comparison']],
     figs: [{ img: 'promptcheck', alt: 'promptcheck report: 7 improved, 1 regressed, 12 unchanged, with a diff of the regressed case', cap: 'The HTML report for the example in the repo: 20 support tickets, two prompt versions, and a scripted stand-in for the model.' }],
     does: ['Test cases live in simple YAML files next to the prompt.', 'Runs cases in parallel and caches answers, so the same request is never paid for twice.', 'Pairs results case by case and reports a bootstrap confidence interval.', 'Can fail a pull request when quality drops too far. Support for live model providers is still to come.'],
     stack: ['Python', 'asyncio', 'SQLite', 'GitHub Actions'] },
-  { id: 'partly', name: 'Partly', kind: 'Team project, web app', repo: 'Partly',
-    lede: 'An apartment-hunting assistant for students. It gathers listings, scores them against your budget and commute, and keeps landlord messages and viewings in one place.',
-    stats: [['3', 'listing sources around Ohio State'], ['~1,000', 'listings in the largest source']],
-    figs: [{ img: 'partly', alt: 'Partly listings ranked by match score with rent, commute and move-in date', cap: 'Ranked listings, shown with made-up sample data.' }, [{ img: 'partly-outreach', h: 662, alt: 'Partly landlord message threads', cap: 'Landlord messages (sample data).' }, { img: 'partly-viewings', h: 662, alt: 'Partly calendar of apartment viewings', cap: 'Viewing calendar (sample data).' }]],
-    does: ['Collects off-campus listings with crawlers that follow each site’s robots.txt and rate limits.', 'Recognizes the same apartment across different sources.', 'Tracks price history and estimates walking, biking and driving times.', 'Lets you weight price, commute, reviews and move-in date to re-rank results.'],
-    stack: ['Python', 'SQLite', 'REST API', 'JavaScript'] },
+  { id: 'docbot', name: 'Doc-Bot', kind: 'Developer tool, AI', repo: 'docbot',
+    lede: 'A GitHub Action that keeps code documentation up to date. On every push, it writes a page for each changed module and publishes it to Confluence.',
+    stats: [['~30', 'robotics team members supported'], ['1 push', 'is all it takes to update the docs']],
+    figs: [{ img: 'docbot-pages', alt: 'Doc-Bot dashboard showing a generated overview page with architecture steps and a module map', cap: 'Generated pages in the dashboard, shown with sample data.' }, { img: 'docbot-runs', h: 662, alt: 'Doc-Bot dashboard listing runs with status, tokens, cost and duration', cap: 'Run history with token use, cost and errors, shown with sample data.' }],
+    does: ['Hashes every module and skips the ones whose code hasn’t changed, so unchanged code costs nothing.', 'Uses the Claude API to write each page, then an overview with a module map.', 'Builds the module dependency table from the code itself, not from the model.', 'Can preview which pages a pull request would change before anything is published.'],
+    stack: ['Python', 'GitHub Actions', 'Claude API', 'Confluence API', 'JavaScript'] },
   { id: 'reviewer', name: 'AI Code Reviewer', kind: 'Club project, in progress',
     lede: 'A code-review tool for the Collaborative Software & Development Club that learns from past pull requests to catch pattern violations.',
     stats: [['700+', 'past pull requests used for training'], ['8 of 10', 'test PRs had issues a standard linter missed']],
     figs: [], does: ['Trains an LLM on the team’s own review history.', 'Piloted with 4 team members.', 'Findings presented to the club.'], stack: ['LLM training', 'Code review'] }
 ];
-const SKILLS = [
-  ['Python', 'languages', 'AI OWL pipelines'], ['TypeScript', 'languages', 'Sports Predictor'], ['JavaScript', 'languages', 'Doc-Bot, Partly'], ['SQL', 'languages', 'Primalytics'], ['C++', 'languages', 'emberlm, vecdex'], ['C#', 'languages', ''],
-  ['RAG workflows', 'ai_data', 'Flash PD'], ['LLM training', 'ai_data', 'AI code reviewer'], ['TensorFlow', 'ai_data', 'Sports Predictor'], ['Claude API', 'ai_data', 'Doc-Bot'], ['BigQuery', 'ai_data', 'AI OWL sales chatbot'], ['Airbyte', 'ai_data', ''],
-  ['Node.js', 'backend', 'Sports Predictor'], ['DynamoDB', 'backend', 'Flash PD'], ['PostgreSQL', 'backend', 'Primalytics'], ['AWS', 'backend', ''], ['Docker', 'backend', 'Sports Predictor'],
-  ['React', 'frontend_tools', 'Sports Predictor'], ['Figma', 'frontend_tools', 'Primalytics'], ['GitHub Actions', 'frontend_tools', 'Doc-Bot, promptcheck'], ['Git', 'frontend_tools', ''], ['Cursor', 'frontend_tools', ''], ['Excel', 'frontend_tools', '']
+const SKILLS = [ // [group, [[skill, where it was used]]]
+  ['Languages', [['Python', 'AI OWL, Sports Predictor'], ['TypeScript', 'Sports Predictor'], ['JavaScript', 'Doc-Bot'], ['C++', 'vecdex, emberlm'], ['SQL', 'Primalytics'], ['C#', '']]],
+  ['AI and data', [['RAG workflows', 'Flash PD'], ['LLM training', 'AI Code Reviewer'], ['TensorFlow', 'Sports Predictor'], ['Claude API', 'Doc-Bot'], ['BigQuery', 'AI OWL'], ['Airbyte', '']]],
+  ['Backend and cloud', [['Node.js', 'Sports Predictor'], ['PostgreSQL', 'Primalytics'], ['DynamoDB', 'Flash PD'], ['Docker', 'Sports Predictor'], ['AWS', '']]],
+  ['Frontend and tools', [['React', 'Sports Predictor'], ['Figma', 'Primalytics'], ['GitHub Actions', 'Doc-Bot, promptcheck'], ['Git', ''], ['Cursor', ''], ['Excel', '']]]
 ];
-const CATS = { all: ['All', '#2c3187'], languages: ['Languages', '#3b82dd'], ai_data: ['AI & data', '#5c55c6'], backend: ['Backend & cloud', '#2f9b91'], frontend_tools: ['Frontend & tools', '#d2406a'] };
 const SPREADS = [
   [`<p class="hand">Hi, I’m Neel.</p><p class="big">I build AI software for people doing serious work.</p><p>Investigators sorting through evidence. Teams buried in data. I like the moment software makes a hard job feel lighter.</p>`,
    `<h3>The short version</h3><ul><li>Software engineer at Flash AI</li><li>Computer Science &amp; Engineering at Ohio State</li><li>Specializing in artificial intelligence</li><li>Minor in philosophy</li><li>Based in Columbus, Ohio</li></ul>`],
@@ -550,32 +532,9 @@ const SECTIONS = {
       v.onclick = e => { const b = e.target.closest('.shot'); if (!b) return; const z = $('#zoom'); z.querySelector('img').src = b.dataset.src; z.querySelector('img').alt = b.querySelector('img').alt; z.showModal(); };
       show(0);
     } },
-  skills: { bg: '#3b82dd', title: 'Skills', sub: 'Query the database. Pick a category, or filter by name.',
-    html: () => `<div class="db"><div class="dbh"><span><b>neel@portfolio</b>:skills_db</span><span>${SKILLS.length} rows · read-only</span></div>
-      <div class="qwrap"><div class="cats">${Object.entries(CATS).map(([k, [l]]) => `<button class="cat" data-c="${k}">${l}</button>`).join('')}</div>
-      <div class="q" id="q" aria-live="polite"></div><input class="filter" id="flt" placeholder="filter by name, e.g. sql" aria-label="Filter skills by name" autocomplete="off"></div>
-      <div class="tbl"><table><thead><tr><th>skill</th><th>category</th><th>used_in</th></tr></thead><tbody id="rows"></tbody></table></div><div class="meta" id="meta"></div></div>`,
-    init(root) {
-      let cat = 'all', qt = []; const q = root.querySelector('#q'), rows = root.querySelector('#rows'), meta = root.querySelector('#meta'), flt = root.querySelector('#flt');
-      const sql = () => { const f = flt.value.trim().replace(/'/g, ''); const w = [cat !== 'all' ? `category = '${cat}'` : '', f ? `skill ILIKE '%${f}%'` : ''].filter(Boolean);
-        return `SELECT skill, category, used_in\nFROM neel.skills${w.length ? '\nWHERE ' + w.join(' AND ') : ''}\nORDER BY category;`; };
-      const paint = s => esc(s).replace(/\b(SELECT|FROM|WHERE|AND|ORDER BY|ILIKE)\b/g, '<span class="kw">$1</span>').replace(/(&#39;.*?&#39;)/g, '<span class="st">$1</span>');
-      const run = (typed) => {
-        qt.forEach(clearTimeout); qt = []; const s = sql();
-        root.querySelectorAll('.cat').forEach(b => b.classList.toggle('on', b.dataset.c === cat));
-        const done = () => {
-          const f = flt.value.trim().toLowerCase(), t0 = performance.now();
-          const r = SKILLS.filter(([n, c]) => (cat === 'all' || c === cat) && n.toLowerCase().includes(f));
-          rows.innerHTML = r.map(([n, c, u], i) => `<tr style="animation-delay:${i * 35}ms"><td>${esc(n)}</td><td><span class="pill" style="background:${CATS[c][1]}1f;color:${CATS[c][1]}">${c}</span></td><td>${u ? esc(u) : '<span style="color:var(--soft)">—</span>'}</td></tr>`).join('') || `<tr><td colspan="3" style="color:var(--soft)">0 rows. Try a shorter filter.</td></tr>`;
-          meta.textContent = `→ ${r.length} row${r.length === 1 ? '' : 's'} in ${((performance.now() - t0) / 1000 + .002).toFixed(3)} s`;
-        };
-        if (!typed) { q.innerHTML = paint(s); done(); return; }
-        q.textContent = ''; [...s].forEach((ch, i) => qt.push(setTimeout(() => { q.innerHTML = paint(s.slice(0, i + 1)) + '<i class="caret"></i>'; if (i % 3 === 0) sfx.tick(); if (i === s.length - 1) { q.innerHTML = paint(s); done(); } }, i * 14)));
-      };
-      root.querySelectorAll('.cat').forEach(b => b.onclick = () => { cat = b.dataset.c; run(true); });
-      flt.oninput = () => run(false);
-      run(true);
-    } },
+  skills: { bg: '#3b82dd', title: 'Skills', sub: 'What I work with, and where I’ve used it.',
+    html: () => `<div class="sk">${SKILLS.map(([g, list]) => `<section class="skc"><h3>${g}</h3><dl>${list.map(([n, u]) => `<div><dt>${n}</dt><dd>${u}</dd></div>`).join('')}</dl></section>`).join('')}</div>`,
+    init() {} },
   about: { bg: '#ec5680', title: 'About', sub: 'A short book. Click a page, or use the arrow keys, to turn it.',
     html: () => {
       const pgs = SPREADS.flat(), n = SPREADS.length;
